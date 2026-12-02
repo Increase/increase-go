@@ -22,7 +22,7 @@ Or to pin the version:
 <!-- x-release-please-start-version -->
 
 ```sh
-go get -u 'github.com/Increase/increase-go@v0.630.0'
+go get -u 'github.com/Increase/increase-go@v0.631.0'
 ```
 
 <!-- x-release-please-end -->
