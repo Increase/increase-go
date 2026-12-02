@@ -122,8 +122,9 @@ type Checkbook struct {
 	TrackingUpdates []CheckbookTrackingUpdate `json:"tracking_updates" api:"required"`
 	// A constant representing the object's type. For this resource it will always be
 	// `checkbook`.
-	Type CheckbookType `json:"type" api:"required"`
-	JSON checkbookJSON `json:"-"`
+	Type        CheckbookType          `json:"type" api:"required"`
+	ExtraFields map[string]interface{} `json:"-" api:"extrafields"`
+	JSON        checkbookJSON          `json:"-"`
 }
 
 // checkbookJSON contains the JSON metadata for the struct [Checkbook]
