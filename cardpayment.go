@@ -157,8 +157,11 @@ type CardPaymentElement struct {
 	// A Card Financial object. This field will be present in the JSON response if and
 	// only if `category` is equal to `card_financial`. Card Financials are card
 	// transactions that have cleared and settled. Unlike a Card Settlement, which
-	// clears a previous authorization, a Card Financial is authorized and cleared in a
-	// single message.
+	// clears a previous authorization, a Card Financial is usually authorized and
+	// cleared in a single message. On single-message networks, an acquirer can instead
+	// send an authorization followed by a non-declinable advice to complete it. In
+	// that case, the Card Financial has an `actioner` of `network` and completes the
+	// earlier Card Authorization on the same Card Payment.
 	CardFinancial CardPaymentElementsCardFinancial `json:"card_financial" api:"nullable"`
 	// A Card Fuel Confirmation object. This field will be present in the JSON response
 	// if and only if `category` is equal to `card_fuel_confirmation`. Card Fuel
@@ -4240,13 +4243,17 @@ func (r cardPaymentElementsCardDeclineVerificationCardholderNameJSON) RawJSON() 
 // A Card Financial object. This field will be present in the JSON response if and
 // only if `category` is equal to `card_financial`. Card Financials are card
 // transactions that have cleared and settled. Unlike a Card Settlement, which
-// clears a previous authorization, a Card Financial is authorized and cleared in a
-// single message.
+// clears a previous authorization, a Card Financial is usually authorized and
+// cleared in a single message. On single-message networks, an acquirer can instead
+// send an authorization followed by a non-declinable advice to complete it. In
+// that case, the Card Financial has an `actioner` of `network` and completes the
+// earlier Card Authorization on the same Card Payment.
 type CardPaymentElementsCardFinancial struct {
 	// The Card Financial identifier.
 	ID string `json:"id" api:"required"`
-	// Whether this financial was approved by Increase, the card network through
-	// stand-in processing, or the user through a real-time decision.
+	// Whether this financial was approved by Increase, the card network through a
+	// completion advice or through stand-in processing, or the user through a
+	// real-time decision.
 	Actioner CardPaymentElementsCardFinancialActioner `json:"actioner" api:"required"`
 	// Additional amounts associated with the card authorization, such as ATM surcharge
 	// fees. These are usually a subset of the `amount` field and are used to provide
@@ -4364,8 +4371,9 @@ func (r cardPaymentElementsCardFinancialJSON) RawJSON() string {
 	return r.raw
 }
 
-// Whether this financial was approved by Increase, the card network through
-// stand-in processing, or the user through a real-time decision.
+// Whether this financial was approved by Increase, the card network through a
+// completion advice or through stand-in processing, or the user through a
+// real-time decision.
 type CardPaymentElementsCardFinancialActioner string
 
 const (
