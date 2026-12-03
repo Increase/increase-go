@@ -35,14 +35,16 @@ func TestFednowTransferNewWithOptionalParams(t *testing.T) {
 		AccountNumber:                     increase.F("987654321"),
 		CreditorAddress: increase.F(increase.FednowTransferNewParamsCreditorAddress{
 			City:       increase.F("New York"),
+			Country:    increase.F("US"),
 			PostalCode: increase.F("10045"),
 			State:      increase.F("NY"),
 			Line1:      increase.F("33 Liberty Street"),
 		}),
 		DebtorAddress: increase.F(increase.FednowTransferNewParamsDebtorAddress{
 			City:       increase.F("x"),
-			PostalCode: increase.F("21029-9469"),
-			State:      increase.F("xx"),
+			Country:    increase.F("x"),
+			PostalCode: increase.F("postal_code"),
+			State:      increase.F("state"),
 			Line1:      increase.F("x"),
 		}),
 		ExternalAccountID: increase.F("external_account_id"),
