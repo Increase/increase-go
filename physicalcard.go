@@ -109,6 +109,8 @@ type PhysicalCard struct {
 	CardID string `json:"card_id" api:"required"`
 	// Details about the cardholder, as it appears on the printed card.
 	Cardholder PhysicalCardCardholder `json:"cardholder" api:"required"`
+	// The company name printed on the back of the physical card.
+	CompanyName string `json:"company_name" api:"required,nullable"`
 	// The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
 	// the Physical Card was created.
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
@@ -130,9 +132,8 @@ type PhysicalCard struct {
 	Status PhysicalCardStatus `json:"status" api:"required"`
 	// A constant representing the object's type. For this resource it will always be
 	// `physical_card`.
-	Type        PhysicalCardType       `json:"type" api:"required"`
-	ExtraFields map[string]interface{} `json:"-" api:"extrafields"`
-	JSON        physicalCardJSON       `json:"-"`
+	Type PhysicalCardType `json:"type" api:"required"`
+	JSON physicalCardJSON `json:"-"`
 }
 
 // physicalCardJSON contains the JSON metadata for the struct [PhysicalCard]
@@ -141,6 +142,7 @@ type physicalCardJSON struct {
 	AccountID             apijson.Field
 	CardID                apijson.Field
 	Cardholder            apijson.Field
+	CompanyName           apijson.Field
 	CreatedAt             apijson.Field
 	ExpirationMonth       apijson.Field
 	ExpirationYear        apijson.Field
@@ -470,6 +472,8 @@ type PhysicalCardNewParams struct {
 	Cardholder param.Field[PhysicalCardNewParamsCardholder] `json:"cardholder" api:"required"`
 	// The details used to ship this physical card.
 	Shipment param.Field[PhysicalCardNewParamsShipment] `json:"shipment" api:"required"`
+	// The company name to print on the back of the physical card.
+	CompanyName param.Field[string] `json:"company_name"`
 	// The physical card profile to use for this physical card. The latest default
 	// physical card profile will be used if not provided.
 	PhysicalCardProfileID param.Field[string] `json:"physical_card_profile_id"`
