@@ -220,10 +220,36 @@ func (r LockboxAddressType) IsKnown() bool {
 type LockboxAddressNewParams struct {
 	// The description you choose for the Lockbox Address.
 	Description param.Field[string] `json:"description"`
+	// The two-letter United States Postal Service (USPS) abbreviation for the state
+	// the Lockbox Address should be located in.
+	//
+	// Defaults to `TX`.
+	State param.Field[LockboxAddressNewParamsState] `json:"state"`
 }
 
 func (r LockboxAddressNewParams) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
+}
+
+// The two-letter United States Postal Service (USPS) abbreviation for the state
+// the Lockbox Address should be located in.
+type LockboxAddressNewParamsState string
+
+const (
+	LockboxAddressNewParamsStateTx LockboxAddressNewParamsState = "TX"
+	LockboxAddressNewParamsStateCa LockboxAddressNewParamsState = "CA"
+	LockboxAddressNewParamsStateGa LockboxAddressNewParamsState = "GA"
+	LockboxAddressNewParamsStateFl LockboxAddressNewParamsState = "FL"
+	LockboxAddressNewParamsStateDc LockboxAddressNewParamsState = "DC"
+	LockboxAddressNewParamsStateIn LockboxAddressNewParamsState = "IN"
+)
+
+func (r LockboxAddressNewParamsState) IsKnown() bool {
+	switch r {
+	case LockboxAddressNewParamsStateTx, LockboxAddressNewParamsStateCa, LockboxAddressNewParamsStateGa, LockboxAddressNewParamsStateFl, LockboxAddressNewParamsStateDc, LockboxAddressNewParamsStateIn:
+		return true
+	}
+	return false
 }
 
 type LockboxAddressUpdateParams struct {
