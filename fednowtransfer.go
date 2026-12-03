@@ -364,11 +364,13 @@ func (r fednowTransferCreatedByUserJSON) RawJSON() string {
 type FednowTransferCreditorAddress struct {
 	// The city, district, town, or village of the address.
 	City string `json:"city" api:"required,nullable"`
+	// The ISO 3166, Alpha-2 country code.
+	Country string `json:"country" api:"required,nullable"`
 	// The first line of the address.
 	Line1 string `json:"line1" api:"required,nullable"`
-	// The ZIP code of the address.
+	// The postal code of the address.
 	PostalCode string `json:"postal_code" api:"required,nullable"`
-	// The address state.
+	// The state, province, or other subdivision of the address.
 	State string                            `json:"state" api:"required,nullable"`
 	JSON  fednowTransferCreditorAddressJSON `json:"-"`
 }
@@ -377,6 +379,7 @@ type FednowTransferCreditorAddress struct {
 // [FednowTransferCreditorAddress]
 type fednowTransferCreditorAddressJSON struct {
 	City        apijson.Field
+	Country     apijson.Field
 	Line1       apijson.Field
 	PostalCode  apijson.Field
 	State       apijson.Field
@@ -412,11 +415,13 @@ func (r FednowTransferCurrency) IsKnown() bool {
 type FednowTransferDebtorAddress struct {
 	// The city, district, town, or village of the address.
 	City string `json:"city" api:"required,nullable"`
+	// The ISO 3166, Alpha-2 country code.
+	Country string `json:"country" api:"required,nullable"`
 	// The first line of the address.
 	Line1 string `json:"line1" api:"required,nullable"`
-	// The ZIP code of the address.
+	// The postal code of the address.
 	PostalCode string `json:"postal_code" api:"required,nullable"`
-	// The address state.
+	// The state, province, or other subdivision of the address.
 	State string                          `json:"state" api:"required,nullable"`
 	JSON  fednowTransferDebtorAddressJSON `json:"-"`
 }
@@ -425,6 +430,7 @@ type FednowTransferDebtorAddress struct {
 // [FednowTransferDebtorAddress]
 type fednowTransferDebtorAddressJSON struct {
 	City        apijson.Field
+	Country     apijson.Field
 	Line1       apijson.Field
 	PostalCode  apijson.Field
 	State       apijson.Field
@@ -667,9 +673,15 @@ func (r FednowTransferNewParams) MarshalJSON() (data []byte, err error) {
 type FednowTransferNewParamsCreditorAddress struct {
 	// The city, district, town, or village of the address.
 	City param.Field[string] `json:"city" api:"required"`
-	// The postal code component of the address.
+	// The ISO 3166, Alpha-2 country code.
+	//
+	// Defaults to `US`.
+	Country param.Field[string] `json:"country" api:"required"`
+	// The postal code of the address. For an address in the US, the 5 or 9-digit ZIP
+	// code.
 	PostalCode param.Field[string] `json:"postal_code" api:"required"`
-	// The US state component of the address.
+	// The state, province, or other subdivision of the address. For an address in the
+	// US, the two-letter state code.
 	State param.Field[string] `json:"state" api:"required"`
 	// The first line of the address. This is usually the street number and street.
 	Line1 param.Field[string] `json:"line1"`
@@ -683,9 +695,15 @@ func (r FednowTransferNewParamsCreditorAddress) MarshalJSON() (data []byte, err 
 type FednowTransferNewParamsDebtorAddress struct {
 	// The city, district, town, or village of the address.
 	City param.Field[string] `json:"city" api:"required"`
-	// The postal code component of the address.
+	// The ISO 3166, Alpha-2 country code.
+	//
+	// Defaults to `US`.
+	Country param.Field[string] `json:"country" api:"required"`
+	// The postal code of the address. For an address in the US, the 5 or 9-digit ZIP
+	// code.
 	PostalCode param.Field[string] `json:"postal_code" api:"required"`
-	// The US state component of the address.
+	// The state, province, or other subdivision of the address. For an address in the
+	// US, the two-letter state code.
 	State param.Field[string] `json:"state" api:"required"`
 	// The first line of the address. This is usually the street number and street.
 	Line1 param.Field[string] `json:"line1"`
