@@ -47,6 +47,7 @@ func TestPhysicalCardNewWithOptionalParams(t *testing.T) {
 			Method:   increase.F(increase.PhysicalCardNewParamsShipmentMethodUsps),
 			Schedule: increase.F(increase.PhysicalCardNewParamsShipmentScheduleNextDay),
 		}),
+		CompanyName:           increase.F("company_name"),
 		PhysicalCardProfileID: increase.F("physical_card_profile_id"),
 	})
 	if err != nil {
