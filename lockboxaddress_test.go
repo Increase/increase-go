@@ -28,6 +28,7 @@ func TestLockboxAddressNewWithOptionalParams(t *testing.T) {
 	)
 	_, err := client.LockboxAddresses.New(context.TODO(), increase.LockboxAddressNewParams{
 		Description: increase.F("Lockbox Address 1"),
+		State:       increase.F(increase.LockboxAddressNewParamsStateTx),
 	})
 	if err != nil {
 		var apierr *increase.Error
