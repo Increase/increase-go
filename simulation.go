@@ -18,6 +18,8 @@ type SimulationService struct {
 	AccountRevenuePayments           *SimulationAccountRevenuePaymentService
 	CardAuthorizations               *SimulationCardAuthorizationService
 	CardBalanceInquiries             *SimulationCardBalanceInquiryService
+	CardValidations                  *SimulationCardValidationService
+	CardFinancials                   *SimulationCardFinancialService
 	CardAuthorizationExpirations     *SimulationCardAuthorizationExpirationService
 	CardSettlements                  *SimulationCardSettlementService
 	CardReversals                    *SimulationCardReversalService
@@ -63,6 +65,8 @@ func NewSimulationService(opts ...option.RequestOption) (r *SimulationService) {
 	r.AccountRevenuePayments = NewSimulationAccountRevenuePaymentService(opts...)
 	r.CardAuthorizations = NewSimulationCardAuthorizationService(opts...)
 	r.CardBalanceInquiries = NewSimulationCardBalanceInquiryService(opts...)
+	r.CardValidations = NewSimulationCardValidationService(opts...)
+	r.CardFinancials = NewSimulationCardFinancialService(opts...)
 	r.CardAuthorizationExpirations = NewSimulationCardAuthorizationExpirationService(opts...)
 	r.CardSettlements = NewSimulationCardSettlementService(opts...)
 	r.CardReversals = NewSimulationCardReversalService(opts...)

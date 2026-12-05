@@ -60,7 +60,7 @@ func TestCardNewWithOptionalParams(t *testing.T) {
 						Interval:         increase.F(increase.CardNewParamsAuthorizationControlsUsageMultiUseSpendingLimitsIntervalAllTime),
 						SettlementAmount: increase.F(int64(0)),
 						MerchantCategoryCodes: increase.F([]increase.CardNewParamsAuthorizationControlsUsageMultiUseSpendingLimitsMerchantCategoryCode{{
-							Code: increase.F("x"),
+							Code: increase.F("0253"),
 						}}),
 					}}),
 				}),
@@ -175,7 +175,7 @@ func TestCardUpdateWithOptionalParams(t *testing.T) {
 							Interval:         increase.F(increase.CardUpdateParamsAuthorizationControlsUsageMultiUseSpendingLimitsIntervalAllTime),
 							SettlementAmount: increase.F(int64(0)),
 							MerchantCategoryCodes: increase.F([]increase.CardUpdateParamsAuthorizationControlsUsageMultiUseSpendingLimitsMerchantCategoryCode{{
-								Code: increase.F("x"),
+								Code: increase.F("0253"),
 							}}),
 						}}),
 					}),
