@@ -172,6 +172,9 @@ type CheckTransfer struct {
 	// Details relating to the physical check that Increase will print and mail. Will
 	// be present if and only if `fulfillment_method` is equal to `physical_check`.
 	PhysicalCheck CheckTransferPhysicalCheck `json:"physical_check" api:"required,nullable"`
+	// If the check cannot be delivered and is returned to an Increase-managed return
+	// address, this will contain additional details.
+	ReturnedToSender CheckTransferReturnedToSender `json:"returned_to_sender" api:"required,nullable"`
 	// The routing number printed on the check.
 	RoutingNumber string `json:"routing_number" api:"required"`
 	// The identifier of the Account Number from which to send the transfer and print
@@ -220,6 +223,7 @@ type checkTransferJSON struct {
 	Mailing                       apijson.Field
 	PendingTransactionID          apijson.Field
 	PhysicalCheck                 apijson.Field
+	ReturnedToSender              apijson.Field
 	RoutingNumber                 apijson.Field
 	SourceAccountNumberID         apijson.Field
 	Status                        apijson.Field
@@ -778,6 +782,32 @@ func (r CheckTransferPhysicalCheckTrackingUpdatesCategory) IsKnown() bool {
 		return true
 	}
 	return false
+}
+
+// If the check cannot be delivered and is returned to an Increase-managed return
+// address, this will contain additional details.
+type CheckTransferReturnedToSender struct {
+	// A scan of the returned check and its envelope. Occasionally, this will include
+	// information related to a forwarding address or alternate instructions to process
+	// the payment.
+	ScanFileID string                            `json:"scan_file_id" api:"required"`
+	JSON       checkTransferReturnedToSenderJSON `json:"-"`
+}
+
+// checkTransferReturnedToSenderJSON contains the JSON metadata for the struct
+// [CheckTransferReturnedToSender]
+type checkTransferReturnedToSenderJSON struct {
+	ScanFileID  apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *CheckTransferReturnedToSender) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r checkTransferReturnedToSenderJSON) RawJSON() string {
+	return r.raw
 }
 
 // The lifecycle status of the transfer.
