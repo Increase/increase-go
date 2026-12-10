@@ -289,13 +289,12 @@ func (r accountLoanJSON) RawJSON() string {
 type AccountLoanStatementPaymentType string
 
 const (
-	AccountLoanStatementPaymentTypeBalance               AccountLoanStatementPaymentType = "balance"
-	AccountLoanStatementPaymentTypeInterestUntilMaturity AccountLoanStatementPaymentType = "interest_until_maturity"
+	AccountLoanStatementPaymentTypeBalance AccountLoanStatementPaymentType = "balance"
 )
 
 func (r AccountLoanStatementPaymentType) IsKnown() bool {
 	switch r {
-	case AccountLoanStatementPaymentTypeBalance, AccountLoanStatementPaymentTypeInterestUntilMaturity:
+	case AccountLoanStatementPaymentTypeBalance:
 		return true
 	}
 	return false
@@ -489,13 +488,12 @@ func (r AccountNewParamsLoan) MarshalJSON() (data []byte, err error) {
 type AccountNewParamsLoanStatementPaymentType string
 
 const (
-	AccountNewParamsLoanStatementPaymentTypeBalance               AccountNewParamsLoanStatementPaymentType = "balance"
-	AccountNewParamsLoanStatementPaymentTypeInterestUntilMaturity AccountNewParamsLoanStatementPaymentType = "interest_until_maturity"
+	AccountNewParamsLoanStatementPaymentTypeBalance AccountNewParamsLoanStatementPaymentType = "balance"
 )
 
 func (r AccountNewParamsLoanStatementPaymentType) IsKnown() bool {
 	switch r {
-	case AccountNewParamsLoanStatementPaymentTypeBalance, AccountNewParamsLoanStatementPaymentTypeInterestUntilMaturity:
+	case AccountNewParamsLoanStatementPaymentTypeBalance:
 		return true
 	}
 	return false
