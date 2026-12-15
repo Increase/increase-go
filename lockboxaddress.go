@@ -242,11 +242,12 @@ const (
 	LockboxAddressNewParamsStateFl LockboxAddressNewParamsState = "FL"
 	LockboxAddressNewParamsStateDc LockboxAddressNewParamsState = "DC"
 	LockboxAddressNewParamsStateIn LockboxAddressNewParamsState = "IN"
+	LockboxAddressNewParamsStateNc LockboxAddressNewParamsState = "NC"
 )
 
 func (r LockboxAddressNewParamsState) IsKnown() bool {
 	switch r {
-	case LockboxAddressNewParamsStateTx, LockboxAddressNewParamsStateCa, LockboxAddressNewParamsStateGa, LockboxAddressNewParamsStateFl, LockboxAddressNewParamsStateDc, LockboxAddressNewParamsStateIn:
+	case LockboxAddressNewParamsStateTx, LockboxAddressNewParamsStateCa, LockboxAddressNewParamsStateGa, LockboxAddressNewParamsStateFl, LockboxAddressNewParamsStateDc, LockboxAddressNewParamsStateIn, LockboxAddressNewParamsStateNc:
 		return true
 	}
 	return false
