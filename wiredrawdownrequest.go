@@ -122,7 +122,7 @@ type WireDrawdownRequest struct {
 	// subsequent wire transfer.
 	EndToEndIdentification string `json:"end_to_end_identification" api:"required,nullable"`
 	// If the recipient fulfills the drawdown request by sending funds, then this will
-	// be the identifier of the corresponding Transaction.
+	// be the identifier of the corresponding Inbound Wire Transfer.
 	FulfillmentInboundWireTransferID string `json:"fulfillment_inbound_wire_transfer_id" api:"required,nullable"`
 	// The idempotency key you chose for this object. This value is unique across
 	// Increase and is used to ensure that a request is only processed once. Learn more

@@ -92,7 +92,7 @@ type CheckDeposit struct {
 	// The ID for the File containing the image of the back of the check.
 	BackImageFileID string `json:"back_image_file_id" api:"required,nullable"`
 	// The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-	// the transfer was created.
+	// the Check Deposit was created.
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	// Once your deposit is successfully parsed and accepted by Increase, this will
 	// contain details of the parsed check.

@@ -218,7 +218,7 @@ func (r ExternalAccountType) IsKnown() bool {
 type ExternalAccountNewParams struct {
 	// The account number for the destination account.
 	AccountNumber param.Field[string] `json:"account_number" api:"required"`
-	// The name you choose for the Account.
+	// The description you choose to give the external account.
 	Description param.Field[string] `json:"description" api:"required"`
 	// The American Bankers' Association (ABA) Routing Transit Number (RTN) for the
 	// destination account.

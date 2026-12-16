@@ -191,6 +191,7 @@ func TestCardDisputeNewWithOptionalParams(t *testing.T) {
 				MerchantCancellation: increase.F(increase.CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedMerchantCancellation{
 					CanceledAt: increase.F(time.Now()),
 				}),
+				NeverDelivered: increase.F(increase.CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedNeverDelivered{}),
 				NoCancellation: increase.F(increase.CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedNoCancellation{}),
 			}),
 			ConsumerNonReceiptOfCash: increase.F(increase.CardDisputeNewParamsVisaConsumerNonReceiptOfCash{}),
@@ -586,6 +587,7 @@ func TestCardDisputeSubmitUserSubmissionWithOptionalParams(t *testing.T) {
 						MerchantCancellation: increase.F(increase.CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedMerchantCancellation{
 							CanceledAt: increase.F(time.Now()),
 						}),
+						NeverDelivered: increase.F(increase.CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedNeverDelivered{}),
 						NoCancellation: increase.F(increase.CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedNoCancellation{}),
 					}),
 					ConsumerNonReceiptOfCash: increase.F(increase.CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerNonReceiptOfCash{}),

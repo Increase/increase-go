@@ -77,7 +77,7 @@ func (r *SimulationCardAuthenticationService) Challenges(ctx context.Context, ca
 }
 
 type SimulationCardAuthenticationNewParams struct {
-	// The identifier of the Card to be authorized.
+	// The identifier of the Card to be authenticated.
 	CardID param.Field[string] `json:"card_id" api:"required"`
 	// The category of the card authentication attempt.
 	Category param.Field[SimulationCardAuthenticationNewParamsCategory] `json:"category"`

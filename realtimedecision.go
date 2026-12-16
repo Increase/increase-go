@@ -68,7 +68,7 @@ type RealTimeDecision struct {
 	ID string `json:"id" api:"required"`
 	// Fields related to a 3DS authentication attempt.
 	CardAuthentication RealTimeDecisionCardAuthentication `json:"card_authentication" api:"required,nullable"`
-	// Fields related to a 3DS authentication attempt.
+	// Fields related to a 3DS authentication challenge.
 	CardAuthenticationChallenge RealTimeDecisionCardAuthenticationChallenge `json:"card_authentication_challenge" api:"required,nullable"`
 	// Fields related to a card authorization.
 	CardAuthorization RealTimeDecisionCardAuthorization `json:"card_authorization" api:"required,nullable"`
@@ -595,11 +595,11 @@ func (r RealTimeDecisionCardAuthenticationRequestorChallengeIndicator) IsKnown()
 	return false
 }
 
-// Fields related to a 3DS authentication attempt.
+// Fields related to a 3DS authentication challenge.
 type RealTimeDecisionCardAuthenticationChallenge struct {
 	// The identifier of the Account the card belongs to.
 	AccountID string `json:"account_id" api:"required"`
-	// The identifier of the Card that is being tokenized.
+	// The identifier of the Card that is being authenticated.
 	CardID string `json:"card_id" api:"required"`
 	// The identifier of the Card Payment this authentication challenge attempt belongs
 	// to.
@@ -1358,6 +1358,10 @@ type RealTimeDecisionCardAuthorizationNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator RealTimeDecisionCardAuthorizationNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet RealTimeDecisionCardAuthorizationNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode RealTimeDecisionCardAuthorizationNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -1377,6 +1381,7 @@ type RealTimeDecisionCardAuthorizationNetworkDetailsVisa struct {
 // metadata for the struct [RealTimeDecisionCardAuthorizationNetworkDetailsVisa]
 type realTimeDecisionCardAuthorizationNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -1414,6 +1419,35 @@ func (r RealTimeDecisionCardAuthorizationNetworkDetailsVisaElectronicCommerceInd
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type RealTimeDecisionCardAuthorizationNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                        `json:"odometer_reading" api:"required,nullable"`
+	JSON            realTimeDecisionCardAuthorizationNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// realTimeDecisionCardAuthorizationNetworkDetailsVisaFleetJSON contains the JSON
+// metadata for the struct
+// [RealTimeDecisionCardAuthorizationNetworkDetailsVisaFleet]
+type realTimeDecisionCardAuthorizationNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *RealTimeDecisionCardAuthorizationNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r realTimeDecisionCardAuthorizationNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card
@@ -1828,7 +1862,7 @@ func (r realTimeDecisionCardAuthorizationVerificationCardholderNameJSON) RawJSON
 
 // Fields related to a card balance inquiry.
 type RealTimeDecisionCardBalanceInquiry struct {
-	// The identifier of the Account the authorization will debit.
+	// The identifier of the Account the card belongs to.
 	AccountID string `json:"account_id" api:"required"`
 	// Additional amounts associated with the card authorization, such as ATM surcharge
 	// fees. These are usually a subset of the `amount` field and are used to provide
@@ -1837,9 +1871,9 @@ type RealTimeDecisionCardBalanceInquiry struct {
 	// Present if and only if `decision` is `approve`. Contains information related to
 	// the approval of the balance inquiry.
 	Approval RealTimeDecisionCardBalanceInquiryApproval `json:"approval" api:"required,nullable"`
-	// The identifier of the Card that is being authorized.
+	// The identifier of the Card whose balance is being inquired.
 	CardID string `json:"card_id" api:"required"`
-	// Whether or not the authorization was approved.
+	// Whether or not the balance inquiry was approved.
 	Decision RealTimeDecisionCardBalanceInquiryDecision `json:"decision" api:"required,nullable"`
 	// If the authorization was made via a Digital Wallet Token (such as an Apple Pay
 	// purchase), the identifier of the token that was used.
@@ -1875,8 +1909,8 @@ type RealTimeDecisionCardBalanceInquiry struct {
 	// The terminal identifier (commonly abbreviated as TID) of the terminal the card
 	// is transacting with.
 	TerminalID string `json:"terminal_id" api:"required,nullable"`
-	// The identifier of the Card Payment this authorization will belong to. Available
-	// in the API once the card authorization has completed.
+	// The identifier of the Card Payment this balance inquiry will belong to.
+	// Available in the API once the balance inquiry has completed.
 	UpcomingCardPaymentID string `json:"upcoming_card_payment_id" api:"required"`
 	// Fields related to verification of cardholder-provided values.
 	Verification RealTimeDecisionCardBalanceInquiryVerification `json:"verification" api:"required"`
@@ -2296,7 +2330,7 @@ func (r realTimeDecisionCardBalanceInquiryApprovalJSON) RawJSON() string {
 	return r.raw
 }
 
-// Whether or not the authorization was approved.
+// Whether or not the balance inquiry was approved.
 type RealTimeDecisionCardBalanceInquiryDecision string
 
 const (
@@ -2383,6 +2417,10 @@ type RealTimeDecisionCardBalanceInquiryNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -2402,6 +2440,7 @@ type RealTimeDecisionCardBalanceInquiryNetworkDetailsVisa struct {
 // metadata for the struct [RealTimeDecisionCardBalanceInquiryNetworkDetailsVisa]
 type realTimeDecisionCardBalanceInquiryNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -2439,6 +2478,35 @@ func (r RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaElectronicCommerceIn
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                         `json:"odometer_reading" api:"required,nullable"`
+	JSON            realTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// realTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleetJSON contains the JSON
+// metadata for the struct
+// [RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleet]
+type realTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r realTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card

@@ -116,7 +116,7 @@ func (r SimulationDigitalWalletTokenRequestNewResponseType) IsKnown() bool {
 }
 
 type SimulationDigitalWalletTokenRequestNewParams struct {
-	// The identifier of the Card to be authorized.
+	// The identifier of the Card to be added to a digital wallet.
 	CardID param.Field[string] `json:"card_id" api:"required"`
 }
 

@@ -85,7 +85,7 @@ type DeclinedTransaction struct {
 	// for example, this is cents.
 	Amount int64 `json:"amount" api:"required"`
 	// The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date on which the
-	// Transaction occurred.
+	// Declined Transaction occurred.
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the Declined
 	// Transaction's currency. This will match the currency on the Declined
@@ -199,8 +199,8 @@ type DeclinedTransactionSource struct {
 	// present in the JSON response if and only if `category` is equal to
 	// `inbound_real_time_payments_transfer_decline`.
 	InboundRealTimePaymentsTransferDecline DeclinedTransactionSourceInboundRealTimePaymentsTransferDecline `json:"inbound_real_time_payments_transfer_decline" api:"nullable"`
-	// If the category of this Transaction source is equal to `other`, this field will
-	// contain an empty object, otherwise it will contain null.
+	// If the category of this object is equal to `other`, this field will contain an
+	// empty object, otherwise it will contain null.
 	Other DeclinedTransactionSourceOther `json:"other" api:"nullable"`
 	// A Wire Decline object. This field will be present in the JSON response if and
 	// only if `category` is equal to `wire_decline`.
@@ -968,6 +968,10 @@ type DeclinedTransactionSourceCardDeclineNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator DeclinedTransactionSourceCardDeclineNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet DeclinedTransactionSourceCardDeclineNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode DeclinedTransactionSourceCardDeclineNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -987,6 +991,7 @@ type DeclinedTransactionSourceCardDeclineNetworkDetailsVisa struct {
 // metadata for the struct [DeclinedTransactionSourceCardDeclineNetworkDetailsVisa]
 type declinedTransactionSourceCardDeclineNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -1024,6 +1029,35 @@ func (r DeclinedTransactionSourceCardDeclineNetworkDetailsVisaElectronicCommerce
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type DeclinedTransactionSourceCardDeclineNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                           `json:"odometer_reading" api:"required,nullable"`
+	JSON            declinedTransactionSourceCardDeclineNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// declinedTransactionSourceCardDeclineNetworkDetailsVisaFleetJSON contains the
+// JSON metadata for the struct
+// [DeclinedTransactionSourceCardDeclineNetworkDetailsVisaFleet]
+type declinedTransactionSourceCardDeclineNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *DeclinedTransactionSourceCardDeclineNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r declinedTransactionSourceCardDeclineNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card
@@ -1226,8 +1260,8 @@ type DeclinedTransactionSourceCardDeclineSchemeFee struct {
 	// The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
 	// created.
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
-	// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-	// reimbursement.
+	// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+	// currency.
 	Currency DeclinedTransactionSourceCardDeclineSchemeFeesCurrency `json:"currency" api:"required"`
 	// The type of fee being assessed.
 	FeeType DeclinedTransactionSourceCardDeclineSchemeFeesFeeType `json:"fee_type" api:"required"`
@@ -1261,8 +1295,8 @@ func (r declinedTransactionSourceCardDeclineSchemeFeeJSON) RawJSON() string {
 	return r.raw
 }
 
-// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-// reimbursement.
+// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+// currency.
 type DeclinedTransactionSourceCardDeclineSchemeFeesCurrency string
 
 const (
@@ -1799,8 +1833,8 @@ func (r DeclinedTransactionSourceInboundRealTimePaymentsTransferDeclineReason) I
 	return false
 }
 
-// If the category of this Transaction source is equal to `other`, this field will
-// contain an empty object, otherwise it will contain null.
+// If the category of this object is equal to `other`, this field will contain an
+// empty object, otherwise it will contain null.
 type DeclinedTransactionSourceOther struct {
 	JSON declinedTransactionSourceOtherJSON `json:"-"`
 }
