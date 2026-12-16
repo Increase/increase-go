@@ -1358,6 +1358,10 @@ type RealTimeDecisionCardAuthorizationNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator RealTimeDecisionCardAuthorizationNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet RealTimeDecisionCardAuthorizationNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode RealTimeDecisionCardAuthorizationNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -1377,6 +1381,7 @@ type RealTimeDecisionCardAuthorizationNetworkDetailsVisa struct {
 // metadata for the struct [RealTimeDecisionCardAuthorizationNetworkDetailsVisa]
 type realTimeDecisionCardAuthorizationNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -1414,6 +1419,35 @@ func (r RealTimeDecisionCardAuthorizationNetworkDetailsVisaElectronicCommerceInd
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type RealTimeDecisionCardAuthorizationNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                        `json:"odometer_reading" api:"required,nullable"`
+	JSON            realTimeDecisionCardAuthorizationNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// realTimeDecisionCardAuthorizationNetworkDetailsVisaFleetJSON contains the JSON
+// metadata for the struct
+// [RealTimeDecisionCardAuthorizationNetworkDetailsVisaFleet]
+type realTimeDecisionCardAuthorizationNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *RealTimeDecisionCardAuthorizationNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r realTimeDecisionCardAuthorizationNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card
@@ -2383,6 +2417,10 @@ type RealTimeDecisionCardBalanceInquiryNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -2402,6 +2440,7 @@ type RealTimeDecisionCardBalanceInquiryNetworkDetailsVisa struct {
 // metadata for the struct [RealTimeDecisionCardBalanceInquiryNetworkDetailsVisa]
 type realTimeDecisionCardBalanceInquiryNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -2439,6 +2478,35 @@ func (r RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaElectronicCommerceIn
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                         `json:"odometer_reading" api:"required,nullable"`
+	JSON            realTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// realTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleetJSON contains the JSON
+// metadata for the struct
+// [RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleet]
+type realTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *RealTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r realTimeDecisionCardBalanceInquiryNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card

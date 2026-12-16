@@ -968,6 +968,10 @@ type DeclinedTransactionSourceCardDeclineNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator DeclinedTransactionSourceCardDeclineNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet DeclinedTransactionSourceCardDeclineNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode DeclinedTransactionSourceCardDeclineNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -987,6 +991,7 @@ type DeclinedTransactionSourceCardDeclineNetworkDetailsVisa struct {
 // metadata for the struct [DeclinedTransactionSourceCardDeclineNetworkDetailsVisa]
 type declinedTransactionSourceCardDeclineNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -1024,6 +1029,35 @@ func (r DeclinedTransactionSourceCardDeclineNetworkDetailsVisaElectronicCommerce
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type DeclinedTransactionSourceCardDeclineNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                           `json:"odometer_reading" api:"required,nullable"`
+	JSON            declinedTransactionSourceCardDeclineNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// declinedTransactionSourceCardDeclineNetworkDetailsVisaFleetJSON contains the
+// JSON metadata for the struct
+// [DeclinedTransactionSourceCardDeclineNetworkDetailsVisaFleet]
+type declinedTransactionSourceCardDeclineNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *DeclinedTransactionSourceCardDeclineNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r declinedTransactionSourceCardDeclineNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card

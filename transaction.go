@@ -371,6 +371,14 @@ type TransactionSource struct {
 	// returns collected funds on purchased receivables to the owner of those
 	// receivables.
 	LoanDistribution TransactionSourceLoanDistribution `json:"loan_distribution" api:"nullable"`
+	// A Loan Draw Account Settlement object. This field will be present in the JSON
+	// response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+	// Settlement is created when a Loan Draw deposits funds into an Account.
+	LoanDraw map[string]interface{} `json:"loan_draw" api:"nullable"`
+	// A Loan Payment Account Settlement object. This field will be present in the JSON
+	// response if and only if `category` is equal to `loan_payment`. A Loan Payment
+	// Account Settlement is created when a Loan Payment moves funds out of an Account.
+	LoanPayment map[string]interface{} `json:"loan_payment" api:"nullable"`
 	// A Loan Purchase Offer Purchase object. This field will be present in the JSON
 	// response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
 	// Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
@@ -457,6 +465,8 @@ type transactionSourceJSON struct {
 	InterestPayment                             apijson.Field
 	InternalSource                              apijson.Field
 	LoanDistribution                            apijson.Field
+	LoanDraw                                    apijson.Field
+	LoanPayment                                 apijson.Field
 	LoanPurchase                                apijson.Field
 	Other                                       apijson.Field
 	RealTimePaymentsTransferAcknowledgement     apijson.Field
@@ -527,12 +537,14 @@ const (
 	TransactionSourceCategorySepaInstantTransferAcceptance               TransactionSourceCategory = "sepa_instant_transfer_acceptance"
 	TransactionSourceCategoryLoanPurchase                                TransactionSourceCategory = "loan_purchase"
 	TransactionSourceCategoryLoanDistribution                            TransactionSourceCategory = "loan_distribution"
+	TransactionSourceCategoryLoanDraw                                    TransactionSourceCategory = "loan_draw"
+	TransactionSourceCategoryLoanPayment                                 TransactionSourceCategory = "loan_payment"
 	TransactionSourceCategoryOther                                       TransactionSourceCategory = "other"
 )
 
 func (r TransactionSourceCategory) IsKnown() bool {
 	switch r {
-	case TransactionSourceCategoryAccountTransferIntention, TransactionSourceCategoryACHTransferIntention, TransactionSourceCategoryACHTransferRejection, TransactionSourceCategoryACHTransferReturn, TransactionSourceCategoryCashbackPayment, TransactionSourceCategoryCardDisputeAcceptance, TransactionSourceCategoryCardDisputeFinancial, TransactionSourceCategoryCardDisputeProvisionalCredit, TransactionSourceCategoryCardDisputeLoss, TransactionSourceCategoryCardRefund, TransactionSourceCategoryCardSettlement, TransactionSourceCategoryCardFinancial, TransactionSourceCategoryCardRevenuePayment, TransactionSourceCategoryCheckDepositAcceptance, TransactionSourceCategoryCheckDepositReturn, TransactionSourceCategoryFednowTransferAcknowledgement, TransactionSourceCategoryFednowTransferReturn, TransactionSourceCategoryCheckTransferDeposit, TransactionSourceCategoryFeePayment, TransactionSourceCategoryInboundACHTransfer, TransactionSourceCategoryInboundACHTransferReturnIntention, TransactionSourceCategoryInboundCheckDepositReturnIntention, TransactionSourceCategoryInboundCheckAdjustment, TransactionSourceCategoryInboundFednowTransferConfirmation, TransactionSourceCategoryInboundFednowTransferReturnAcknowledgement, TransactionSourceCategoryInboundRealTimePaymentsTransferConfirmation, TransactionSourceCategoryInboundWireReversal, TransactionSourceCategoryInboundWireTransfer, TransactionSourceCategoryInboundWireTransferReversal, TransactionSourceCategoryInterestPayment, TransactionSourceCategoryInternalSource, TransactionSourceCategoryRealTimePaymentsTransferAcknowledgement, TransactionSourceCategorySampleFunds, TransactionSourceCategoryWireTransferIntention, TransactionSourceCategorySwiftTransferIntention, TransactionSourceCategorySwiftTransferReturn, TransactionSourceCategoryCardPushTransferAcceptance, TransactionSourceCategoryAccountRevenuePayment, TransactionSourceCategoryBlockchainOnrampTransferIntention, TransactionSourceCategoryBlockchainOfframpTransferSettlement, TransactionSourceCategoryUkFasterPaymentSystemTransferAcceptance, TransactionSourceCategorySepaInstantTransferAcceptance, TransactionSourceCategoryLoanPurchase, TransactionSourceCategoryLoanDistribution, TransactionSourceCategoryOther:
+	case TransactionSourceCategoryAccountTransferIntention, TransactionSourceCategoryACHTransferIntention, TransactionSourceCategoryACHTransferRejection, TransactionSourceCategoryACHTransferReturn, TransactionSourceCategoryCashbackPayment, TransactionSourceCategoryCardDisputeAcceptance, TransactionSourceCategoryCardDisputeFinancial, TransactionSourceCategoryCardDisputeProvisionalCredit, TransactionSourceCategoryCardDisputeLoss, TransactionSourceCategoryCardRefund, TransactionSourceCategoryCardSettlement, TransactionSourceCategoryCardFinancial, TransactionSourceCategoryCardRevenuePayment, TransactionSourceCategoryCheckDepositAcceptance, TransactionSourceCategoryCheckDepositReturn, TransactionSourceCategoryFednowTransferAcknowledgement, TransactionSourceCategoryFednowTransferReturn, TransactionSourceCategoryCheckTransferDeposit, TransactionSourceCategoryFeePayment, TransactionSourceCategoryInboundACHTransfer, TransactionSourceCategoryInboundACHTransferReturnIntention, TransactionSourceCategoryInboundCheckDepositReturnIntention, TransactionSourceCategoryInboundCheckAdjustment, TransactionSourceCategoryInboundFednowTransferConfirmation, TransactionSourceCategoryInboundFednowTransferReturnAcknowledgement, TransactionSourceCategoryInboundRealTimePaymentsTransferConfirmation, TransactionSourceCategoryInboundWireReversal, TransactionSourceCategoryInboundWireTransfer, TransactionSourceCategoryInboundWireTransferReversal, TransactionSourceCategoryInterestPayment, TransactionSourceCategoryInternalSource, TransactionSourceCategoryRealTimePaymentsTransferAcknowledgement, TransactionSourceCategorySampleFunds, TransactionSourceCategoryWireTransferIntention, TransactionSourceCategorySwiftTransferIntention, TransactionSourceCategorySwiftTransferReturn, TransactionSourceCategoryCardPushTransferAcceptance, TransactionSourceCategoryAccountRevenuePayment, TransactionSourceCategoryBlockchainOnrampTransferIntention, TransactionSourceCategoryBlockchainOfframpTransferSettlement, TransactionSourceCategoryUkFasterPaymentSystemTransferAcceptance, TransactionSourceCategorySepaInstantTransferAcceptance, TransactionSourceCategoryLoanPurchase, TransactionSourceCategoryLoanDistribution, TransactionSourceCategoryLoanDraw, TransactionSourceCategoryLoanPayment, TransactionSourceCategoryOther:
 		return true
 	}
 	return false
@@ -1754,6 +1766,10 @@ type TransactionSourceCardFinancialNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator TransactionSourceCardFinancialNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet TransactionSourceCardFinancialNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode TransactionSourceCardFinancialNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -1773,6 +1789,7 @@ type TransactionSourceCardFinancialNetworkDetailsVisa struct {
 // for the struct [TransactionSourceCardFinancialNetworkDetailsVisa]
 type transactionSourceCardFinancialNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -1810,6 +1827,34 @@ func (r TransactionSourceCardFinancialNetworkDetailsVisaElectronicCommerceIndica
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type TransactionSourceCardFinancialNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                     `json:"odometer_reading" api:"required,nullable"`
+	JSON            transactionSourceCardFinancialNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// transactionSourceCardFinancialNetworkDetailsVisaFleetJSON contains the JSON
+// metadata for the struct [TransactionSourceCardFinancialNetworkDetailsVisaFleet]
+type transactionSourceCardFinancialNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *TransactionSourceCardFinancialNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r transactionSourceCardFinancialNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card
@@ -7030,12 +7075,14 @@ const (
 	TransactionListParamsCategoryInSepaInstantTransferAcceptance               TransactionListParamsCategoryIn = "sepa_instant_transfer_acceptance"
 	TransactionListParamsCategoryInLoanPurchase                                TransactionListParamsCategoryIn = "loan_purchase"
 	TransactionListParamsCategoryInLoanDistribution                            TransactionListParamsCategoryIn = "loan_distribution"
+	TransactionListParamsCategoryInLoanDraw                                    TransactionListParamsCategoryIn = "loan_draw"
+	TransactionListParamsCategoryInLoanPayment                                 TransactionListParamsCategoryIn = "loan_payment"
 	TransactionListParamsCategoryInOther                                       TransactionListParamsCategoryIn = "other"
 )
 
 func (r TransactionListParamsCategoryIn) IsKnown() bool {
 	switch r {
-	case TransactionListParamsCategoryInAccountTransferIntention, TransactionListParamsCategoryInACHTransferIntention, TransactionListParamsCategoryInACHTransferRejection, TransactionListParamsCategoryInACHTransferReturn, TransactionListParamsCategoryInCashbackPayment, TransactionListParamsCategoryInCardDisputeAcceptance, TransactionListParamsCategoryInCardDisputeFinancial, TransactionListParamsCategoryInCardDisputeProvisionalCredit, TransactionListParamsCategoryInCardDisputeLoss, TransactionListParamsCategoryInCardRefund, TransactionListParamsCategoryInCardSettlement, TransactionListParamsCategoryInCardFinancial, TransactionListParamsCategoryInCardRevenuePayment, TransactionListParamsCategoryInCheckDepositAcceptance, TransactionListParamsCategoryInCheckDepositReturn, TransactionListParamsCategoryInFednowTransferAcknowledgement, TransactionListParamsCategoryInFednowTransferReturn, TransactionListParamsCategoryInCheckTransferDeposit, TransactionListParamsCategoryInFeePayment, TransactionListParamsCategoryInInboundACHTransfer, TransactionListParamsCategoryInInboundACHTransferReturnIntention, TransactionListParamsCategoryInInboundCheckDepositReturnIntention, TransactionListParamsCategoryInInboundCheckAdjustment, TransactionListParamsCategoryInInboundFednowTransferConfirmation, TransactionListParamsCategoryInInboundFednowTransferReturnAcknowledgement, TransactionListParamsCategoryInInboundRealTimePaymentsTransferConfirmation, TransactionListParamsCategoryInInboundWireReversal, TransactionListParamsCategoryInInboundWireTransfer, TransactionListParamsCategoryInInboundWireTransferReversal, TransactionListParamsCategoryInInterestPayment, TransactionListParamsCategoryInInternalSource, TransactionListParamsCategoryInRealTimePaymentsTransferAcknowledgement, TransactionListParamsCategoryInSampleFunds, TransactionListParamsCategoryInWireTransferIntention, TransactionListParamsCategoryInSwiftTransferIntention, TransactionListParamsCategoryInSwiftTransferReturn, TransactionListParamsCategoryInCardPushTransferAcceptance, TransactionListParamsCategoryInAccountRevenuePayment, TransactionListParamsCategoryInBlockchainOnrampTransferIntention, TransactionListParamsCategoryInBlockchainOfframpTransferSettlement, TransactionListParamsCategoryInUkFasterPaymentSystemTransferAcceptance, TransactionListParamsCategoryInSepaInstantTransferAcceptance, TransactionListParamsCategoryInLoanPurchase, TransactionListParamsCategoryInLoanDistribution, TransactionListParamsCategoryInOther:
+	case TransactionListParamsCategoryInAccountTransferIntention, TransactionListParamsCategoryInACHTransferIntention, TransactionListParamsCategoryInACHTransferRejection, TransactionListParamsCategoryInACHTransferReturn, TransactionListParamsCategoryInCashbackPayment, TransactionListParamsCategoryInCardDisputeAcceptance, TransactionListParamsCategoryInCardDisputeFinancial, TransactionListParamsCategoryInCardDisputeProvisionalCredit, TransactionListParamsCategoryInCardDisputeLoss, TransactionListParamsCategoryInCardRefund, TransactionListParamsCategoryInCardSettlement, TransactionListParamsCategoryInCardFinancial, TransactionListParamsCategoryInCardRevenuePayment, TransactionListParamsCategoryInCheckDepositAcceptance, TransactionListParamsCategoryInCheckDepositReturn, TransactionListParamsCategoryInFednowTransferAcknowledgement, TransactionListParamsCategoryInFednowTransferReturn, TransactionListParamsCategoryInCheckTransferDeposit, TransactionListParamsCategoryInFeePayment, TransactionListParamsCategoryInInboundACHTransfer, TransactionListParamsCategoryInInboundACHTransferReturnIntention, TransactionListParamsCategoryInInboundCheckDepositReturnIntention, TransactionListParamsCategoryInInboundCheckAdjustment, TransactionListParamsCategoryInInboundFednowTransferConfirmation, TransactionListParamsCategoryInInboundFednowTransferReturnAcknowledgement, TransactionListParamsCategoryInInboundRealTimePaymentsTransferConfirmation, TransactionListParamsCategoryInInboundWireReversal, TransactionListParamsCategoryInInboundWireTransfer, TransactionListParamsCategoryInInboundWireTransferReversal, TransactionListParamsCategoryInInterestPayment, TransactionListParamsCategoryInInternalSource, TransactionListParamsCategoryInRealTimePaymentsTransferAcknowledgement, TransactionListParamsCategoryInSampleFunds, TransactionListParamsCategoryInWireTransferIntention, TransactionListParamsCategoryInSwiftTransferIntention, TransactionListParamsCategoryInSwiftTransferReturn, TransactionListParamsCategoryInCardPushTransferAcceptance, TransactionListParamsCategoryInAccountRevenuePayment, TransactionListParamsCategoryInBlockchainOnrampTransferIntention, TransactionListParamsCategoryInBlockchainOfframpTransferSettlement, TransactionListParamsCategoryInUkFasterPaymentSystemTransferAcceptance, TransactionListParamsCategoryInSepaInstantTransferAcceptance, TransactionListParamsCategoryInLoanPurchase, TransactionListParamsCategoryInLoanDistribution, TransactionListParamsCategoryInLoanDraw, TransactionListParamsCategoryInLoanPayment, TransactionListParamsCategoryInOther:
 		return true
 	}
 	return false

@@ -1554,6 +1554,10 @@ type CardPaymentElementsCardAuthorizationNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator CardPaymentElementsCardAuthorizationNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet CardPaymentElementsCardAuthorizationNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode CardPaymentElementsCardAuthorizationNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -1573,6 +1577,7 @@ type CardPaymentElementsCardAuthorizationNetworkDetailsVisa struct {
 // metadata for the struct [CardPaymentElementsCardAuthorizationNetworkDetailsVisa]
 type cardPaymentElementsCardAuthorizationNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -1610,6 +1615,35 @@ func (r CardPaymentElementsCardAuthorizationNetworkDetailsVisaElectronicCommerce
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type CardPaymentElementsCardAuthorizationNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                           `json:"odometer_reading" api:"required,nullable"`
+	JSON            cardPaymentElementsCardAuthorizationNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// cardPaymentElementsCardAuthorizationNetworkDetailsVisaFleetJSON contains the
+// JSON metadata for the struct
+// [CardPaymentElementsCardAuthorizationNetworkDetailsVisaFleet]
+type cardPaymentElementsCardAuthorizationNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *CardPaymentElementsCardAuthorizationNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardPaymentElementsCardAuthorizationNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card
@@ -2670,6 +2704,10 @@ type CardPaymentElementsCardBalanceInquiryNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator CardPaymentElementsCardBalanceInquiryNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet CardPaymentElementsCardBalanceInquiryNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode CardPaymentElementsCardBalanceInquiryNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -2690,6 +2728,7 @@ type CardPaymentElementsCardBalanceInquiryNetworkDetailsVisa struct {
 // [CardPaymentElementsCardBalanceInquiryNetworkDetailsVisa]
 type cardPaymentElementsCardBalanceInquiryNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -2727,6 +2766,35 @@ func (r CardPaymentElementsCardBalanceInquiryNetworkDetailsVisaElectronicCommerc
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type CardPaymentElementsCardBalanceInquiryNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                            `json:"odometer_reading" api:"required,nullable"`
+	JSON            cardPaymentElementsCardBalanceInquiryNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// cardPaymentElementsCardBalanceInquiryNetworkDetailsVisaFleetJSON contains the
+// JSON metadata for the struct
+// [CardPaymentElementsCardBalanceInquiryNetworkDetailsVisaFleet]
+type cardPaymentElementsCardBalanceInquiryNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *CardPaymentElementsCardBalanceInquiryNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardPaymentElementsCardBalanceInquiryNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card
@@ -3724,6 +3792,10 @@ type CardPaymentElementsCardDeclineNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator CardPaymentElementsCardDeclineNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet CardPaymentElementsCardDeclineNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode CardPaymentElementsCardDeclineNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -3743,6 +3815,7 @@ type CardPaymentElementsCardDeclineNetworkDetailsVisa struct {
 // for the struct [CardPaymentElementsCardDeclineNetworkDetailsVisa]
 type cardPaymentElementsCardDeclineNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -3780,6 +3853,34 @@ func (r CardPaymentElementsCardDeclineNetworkDetailsVisaElectronicCommerceIndica
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type CardPaymentElementsCardDeclineNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                     `json:"odometer_reading" api:"required,nullable"`
+	JSON            cardPaymentElementsCardDeclineNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// cardPaymentElementsCardDeclineNetworkDetailsVisaFleetJSON contains the JSON
+// metadata for the struct [CardPaymentElementsCardDeclineNetworkDetailsVisaFleet]
+type cardPaymentElementsCardDeclineNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *CardPaymentElementsCardDeclineNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardPaymentElementsCardDeclineNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card
@@ -4849,6 +4950,10 @@ type CardPaymentElementsCardFinancialNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator CardPaymentElementsCardFinancialNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet CardPaymentElementsCardFinancialNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode CardPaymentElementsCardFinancialNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -4868,6 +4973,7 @@ type CardPaymentElementsCardFinancialNetworkDetailsVisa struct {
 // metadata for the struct [CardPaymentElementsCardFinancialNetworkDetailsVisa]
 type cardPaymentElementsCardFinancialNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -4905,6 +5011,35 @@ func (r CardPaymentElementsCardFinancialNetworkDetailsVisaElectronicCommerceIndi
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type CardPaymentElementsCardFinancialNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                       `json:"odometer_reading" api:"required,nullable"`
+	JSON            cardPaymentElementsCardFinancialNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// cardPaymentElementsCardFinancialNetworkDetailsVisaFleetJSON contains the JSON
+// metadata for the struct
+// [CardPaymentElementsCardFinancialNetworkDetailsVisaFleet]
+type cardPaymentElementsCardFinancialNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *CardPaymentElementsCardFinancialNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardPaymentElementsCardFinancialNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card
@@ -5341,6 +5476,8 @@ type CardPaymentElementsCardFuelConfirmation struct {
 	Currency CardPaymentElementsCardFuelConfirmationCurrency `json:"currency" api:"required"`
 	// The card network used to process this card authorization.
 	Network CardPaymentElementsCardFuelConfirmationNetwork `json:"network" api:"required"`
+	// Fields specific to the `network`.
+	NetworkDetails CardPaymentElementsCardFuelConfirmationNetworkDetails `json:"network_details" api:"required"`
 	// Network-specific identifiers for a specific request or transaction.
 	NetworkIdentifiers CardPaymentElementsCardFuelConfirmationNetworkIdentifiers `json:"network_identifiers" api:"required"`
 	// The identifier of the Pending Transaction associated with this Card Fuel
@@ -5365,6 +5502,7 @@ type cardPaymentElementsCardFuelConfirmationJSON struct {
 	CardAuthorizationID        apijson.Field
 	Currency                   apijson.Field
 	Network                    apijson.Field
+	NetworkDetails             apijson.Field
 	NetworkIdentifiers         apijson.Field
 	PendingTransactionID       apijson.Field
 	SchemeFees                 apijson.Field
@@ -5409,6 +5547,364 @@ const (
 func (r CardPaymentElementsCardFuelConfirmationNetwork) IsKnown() bool {
 	switch r {
 	case CardPaymentElementsCardFuelConfirmationNetworkVisa, CardPaymentElementsCardFuelConfirmationNetworkPulse:
+		return true
+	}
+	return false
+}
+
+// Fields specific to the `network`.
+type CardPaymentElementsCardFuelConfirmationNetworkDetails struct {
+	// The payment network used to process this card fuel confirmation.
+	Category CardPaymentElementsCardFuelConfirmationNetworkDetailsCategory `json:"category" api:"required"`
+	// Fields specific to the `pulse` network.
+	Pulse CardPaymentElementsCardFuelConfirmationNetworkDetailsPulse `json:"pulse" api:"required,nullable"`
+	// Fields specific to the `visa` network.
+	Visa CardPaymentElementsCardFuelConfirmationNetworkDetailsVisa `json:"visa" api:"required,nullable"`
+	JSON cardPaymentElementsCardFuelConfirmationNetworkDetailsJSON `json:"-"`
+}
+
+// cardPaymentElementsCardFuelConfirmationNetworkDetailsJSON contains the JSON
+// metadata for the struct [CardPaymentElementsCardFuelConfirmationNetworkDetails]
+type cardPaymentElementsCardFuelConfirmationNetworkDetailsJSON struct {
+	Category    apijson.Field
+	Pulse       apijson.Field
+	Visa        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *CardPaymentElementsCardFuelConfirmationNetworkDetails) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardPaymentElementsCardFuelConfirmationNetworkDetailsJSON) RawJSON() string {
+	return r.raw
+}
+
+// The payment network used to process this card fuel confirmation.
+type CardPaymentElementsCardFuelConfirmationNetworkDetailsCategory string
+
+const (
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsCategoryVisa  CardPaymentElementsCardFuelConfirmationNetworkDetailsCategory = "visa"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsCategoryPulse CardPaymentElementsCardFuelConfirmationNetworkDetailsCategory = "pulse"
+)
+
+func (r CardPaymentElementsCardFuelConfirmationNetworkDetailsCategory) IsKnown() bool {
+	switch r {
+	case CardPaymentElementsCardFuelConfirmationNetworkDetailsCategoryVisa, CardPaymentElementsCardFuelConfirmationNetworkDetailsCategoryPulse:
+		return true
+	}
+	return false
+}
+
+// Fields specific to the `pulse` network.
+type CardPaymentElementsCardFuelConfirmationNetworkDetailsPulse struct {
+	JSON cardPaymentElementsCardFuelConfirmationNetworkDetailsPulseJSON `json:"-"`
+}
+
+// cardPaymentElementsCardFuelConfirmationNetworkDetailsPulseJSON contains the JSON
+// metadata for the struct
+// [CardPaymentElementsCardFuelConfirmationNetworkDetailsPulse]
+type cardPaymentElementsCardFuelConfirmationNetworkDetailsPulseJSON struct {
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *CardPaymentElementsCardFuelConfirmationNetworkDetailsPulse) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardPaymentElementsCardFuelConfirmationNetworkDetailsPulseJSON) RawJSON() string {
+	return r.raw
+}
+
+// Fields specific to the `visa` network.
+type CardPaymentElementsCardFuelConfirmationNetworkDetailsVisa struct {
+	// Fleet and fuel details reported by the merchant once fueling completed, such as
+	// the quantity and type of fuel dispensed.
+	Fleet CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
+	JSON  cardPaymentElementsCardFuelConfirmationNetworkDetailsVisaJSON  `json:"-"`
+}
+
+// cardPaymentElementsCardFuelConfirmationNetworkDetailsVisaJSON contains the JSON
+// metadata for the struct
+// [CardPaymentElementsCardFuelConfirmationNetworkDetailsVisa]
+type cardPaymentElementsCardFuelConfirmationNetworkDetailsVisaJSON struct {
+	Fleet       apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *CardPaymentElementsCardFuelConfirmationNetworkDetailsVisa) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardPaymentElementsCardFuelConfirmationNetworkDetailsVisaJSON) RawJSON() string {
+	return r.raw
+}
+
+// Fleet and fuel details reported by the merchant once fueling completed, such as
+// the quantity and type of fuel dispensed.
+type CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The quantity of fuel purchased, given as a string containing a decimal number in
+	// the indicated unit of measure.
+	FuelQuantity string `json:"fuel_quantity" api:"required,nullable"`
+	// The type of fuel purchased.
+	FuelType CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType `json:"fuel_type" api:"required,nullable"`
+	// The cost per unit of fuel in minor units.
+	FuelUnitCostAmount int64 `json:"fuel_unit_cost_amount" api:"required,nullable"`
+	// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel unit
+	// cost.
+	FuelUnitCostCurrency string `json:"fuel_unit_cost_currency" api:"required,nullable"`
+	// The unit of measure for the fuel quantity.
+	FuelUnitOfMeasure CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasure `json:"fuel_unit_of_measure" api:"required,nullable"`
+	// The gross fuel price in minor units.
+	GrossFuelPriceAmount int64 `json:"gross_fuel_price_amount" api:"required,nullable"`
+	// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross fuel
+	// price.
+	GrossFuelPriceCurrency string `json:"gross_fuel_price_currency" api:"required,nullable"`
+	// The gross non-fuel price in minor units.
+	GrossNonFuelPriceAmount int64 `json:"gross_non_fuel_price_amount" api:"required,nullable"`
+	// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross
+	// non-fuel price.
+	GrossNonFuelPriceCurrency string `json:"gross_non_fuel_price_currency" api:"required,nullable"`
+	// The net non-fuel price in minor units.
+	NetNonFuelPriceAmount int64 `json:"net_non_fuel_price_amount" api:"required,nullable"`
+	// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the net non-fuel
+	// price.
+	NetNonFuelPriceCurrency string `json:"net_non_fuel_price_currency" api:"required,nullable"`
+	// The odometer reading reported by the merchant.
+	OdometerReading int64 `json:"odometer_reading" api:"required,nullable"`
+	// The type of fleet purchase.
+	PurchaseType CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseType `json:"purchase_type" api:"required,nullable"`
+	// The type of service provided.
+	ServiceType CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetServiceType `json:"service_type" api:"required,nullable"`
+	JSON        cardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetJSON        `json:"-"`
+}
+
+// cardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetJSON contains the
+// JSON metadata for the struct
+// [CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleet]
+type cardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	FuelQuantity              apijson.Field
+	FuelType                  apijson.Field
+	FuelUnitCostAmount        apijson.Field
+	FuelUnitCostCurrency      apijson.Field
+	FuelUnitOfMeasure         apijson.Field
+	GrossFuelPriceAmount      apijson.Field
+	GrossFuelPriceCurrency    apijson.Field
+	GrossNonFuelPriceAmount   apijson.Field
+	GrossNonFuelPriceCurrency apijson.Field
+	NetNonFuelPriceAmount     apijson.Field
+	NetNonFuelPriceCurrency   apijson.Field
+	OdometerReading           apijson.Field
+	PurchaseType              apijson.Field
+	ServiceType               apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
+}
+
+// The type of fuel purchased.
+type CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType string
+
+const (
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegular                                           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "regular"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlus                                         CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "mid_or_plus"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuper                                    CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_or_super"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlus2                                        CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "mid_or_plus_2"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuper2                                   CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_or_super_2"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegularEthanol5BlendNonUs                         CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "regular_ethanol_5_blend_non_us"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlusEthanol5BlendNonUs                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "mid_or_plus_ethanol_5_blend_non_us"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuperEthanol5BlendNonUs                  CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_or_super_ethanol_5_blend_non_us"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeEthanol7_7Blend                                   CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "ethanol_7_7_blend"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlus2Ethanol5BlendNonUs                      CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "mid_or_plus_2_ethanol_5_blend_non_us"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeGreenGasolineRegular                              CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "green_gasoline_regular"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeGreenGasolineMidOrPlus                            CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "green_gasoline_mid_or_plus"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeGreenGasolinePremiumOrSuper                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "green_gasoline_premium_or_super"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegularDiesel2                                    CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "regular_diesel_2"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumDiesel2                                    CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_diesel_2"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegularDiesel1                                    CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "regular_diesel_1"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeCompressedNaturalGas                              CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "compressed_natural_gas"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeLiquidPropaneGas                                  CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "liquid_propane_gas"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeLiquidNaturalGas                                  CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "liquid_natural_gas"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeE85                                               CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "e85"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegularReformulated                               CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "regular_reformulated"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlusReformulated                             CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "mid_or_plus_reformulated"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuperReformulated                        CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_or_super_reformulated"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlus2Reformulated                            CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "mid_or_plus_2_reformulated"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuper2Reformulated                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_or_super_2_reformulated"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDieselOffRoad1_2NonTaxable                        CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "diesel_off_road_1_2_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDieselOffRoadNonTaxable                           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "diesel_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlendOffRoadNonTaxable                   CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "biodiesel_blend_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRacingFuel                                        CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "racing_fuel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlus2Ethanol10Blend                          CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "mid_or_plus_2_ethanol_10_blend"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuper2Ethanol10Blend                     CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_or_super_2_ethanol_10_blend"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlusEthanol2_15Blend                         CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "mid_or_plus_ethanol_2_15_blend"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuperEthanol2_15Blend                    CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_or_super_ethanol_2_15_blend"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuper2Ethanol5BlendNonUs                 CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_or_super_2_ethanol_5_blend_non_us"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegularEthanol10Blend                             CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "regular_ethanol_10_blend"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlusEthanol10Blend                           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "mid_or_plus_ethanol_10_blend"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuperEthanol10Blend                      CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_or_super_ethanol_10_blend"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB2DieselBlend2Biodiesel                           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "b2_diesel_blend_2_biodiesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB5DieselBlend5Biodiesel                           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "b5_diesel_blend_5_biodiesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB10DieselBlend10Biodiesel                         CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "b10_diesel_blend_10_biodiesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB11DieselBlend11Biodiesel                         CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "b11_diesel_blend_11_biodiesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB15DieselBlend15Biodiesel                         CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "b15_diesel_blend_15_biodiesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB20DieselBlend20Biodiesel                         CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "b20_diesel_blend_20_biodiesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB100DieselBlend100Biodiesel                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "b100_diesel_blend_100_biodiesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB1DieselBlend1Biodiesel                           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "b1_diesel_blend_1_biodiesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAdditizedDiesel2                                  CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "additized_diesel_2"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAdditizedDiesel3                                  CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "additized_diesel_3"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB7DieselBlend7BiodieselNonUs                      CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "b7_diesel_blend_7_biodiesel_non_us"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB7PremiumDieselBlend7BiodieselNonUs               CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "b7_premium_diesel_blend_7_biodiesel_non_us"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRenewableDieselR95OrGreater                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "renewable_diesel_r95_or_greater"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRenewableDieselBiodiesel6To20                     CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "renewable_diesel_biodiesel_6_to_20"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDieselExhaustFluidPump                            CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "diesel_exhaust_fluid_pump"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumDiesel1                                    CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_diesel_1"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegularEthanol15Blend                             CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "regular_ethanol_15_blend"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlusEthanol15Blend                           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "mid_or_plus_ethanol_15_blend"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuperEthanol15Blend                      CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_or_super_ethanol_15_blend"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumDieselBlendLessThan20Biodiesel             CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_diesel_blend_less_than_20_biodiesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumDieselBlend20OrMoreBiodiesel               CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "premium_diesel_blend_20_or_more_biodiesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB75DieselBlend75Biodiesel                         CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "b75_diesel_blend_75_biodiesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB99DieselBlend99Biodiesel                         CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "b99_diesel_blend_99_biodiesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeReservedForPreauthorizationUseOnly                CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "reserved_for_preauthorization_use_only"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeUndefinedFuelReservedForProprietaryUse            CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "undefined_fuel_reserved_for_proprietary_use"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMiscellaneousFuel                                 CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "miscellaneous_fuel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeJetFuel                                           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "jet_fuel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAviationFuelRegular                               CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "aviation_fuel_regular"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAviationFuelPremium                               CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "aviation_fuel_premium"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAviationFuelJp8                                   CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "aviation_fuel_jp8"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAviationFuel4                                     CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "aviation_fuel_4"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAviationFuel5                                     CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "aviation_fuel_5"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiojetDiesel                                      CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "biojet_diesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAviationBiofuelGasoline                           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "aviation_biofuel_gasoline"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeUndefinedAviationFuelReservedForProprietaryUse    CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "undefined_aviation_fuel_reserved_for_proprietary_use"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMiscellaneousAviationFuel                         CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "miscellaneous_aviation_fuel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineFuel1                                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "marine_fuel_1"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineFuel2                                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "marine_fuel_2"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineFuel3                                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "marine_fuel_3"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineFuel4                                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "marine_fuel_4"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineFuel5                                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "marine_fuel_5"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineOther                                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "marine_other"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineDiesel                                      CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "marine_diesel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMiscellaneousMarineFuel                           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "miscellaneous_marine_fuel"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeKeroseneLowSulfur                                 CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "kerosene_low_sulfur"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeWhiteGas                                          CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "white_gas"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeHeatingOil                                        CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "heating_oil"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeOtherFuelNonTaxable                               CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "other_fuel_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeKeroseneUltraLowSulfur                            CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "kerosene_ultra_low_sulfur"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeKeroseneLowSulfurNonTaxable                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "kerosene_low_sulfur_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeKeroseneUltraLowSulfurNonTaxable                  CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "kerosene_ultra_low_sulfur_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeElectricVehicleChargingLevel1_110Volt             CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "electric_vehicle_charging_level_1_110_volt"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeElectricVehicleChargingLevel2_240Volt             CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "electric_vehicle_charging_level_2_240_volt"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeElectricVehicleChargingLevel3_480Volt             CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "electric_vehicle_charging_level_3_480_volt"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend2OffRoadNonTaxable                  CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "biodiesel_blend_2_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend5OffRoadNonTaxable                  CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "biodiesel_blend_5_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend10OffRoadNonTaxable                 CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "biodiesel_blend_10_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend11OffRoadNonTaxable                 CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "biodiesel_blend_11_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend15OffRoadNonTaxable                 CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "biodiesel_blend_15_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend20OffRoadNonTaxable                 CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "biodiesel_blend_20_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDiesel1OffRoadNonTaxable                          CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "diesel_1_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDiesel2OffRoadNonTaxable                          CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "diesel_2_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDiesel1PremiumOffRoadNonTaxable                   CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "diesel_1_premium_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDiesel2PremiumOffRoadNonTaxable                   CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "diesel_2_premium_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAdditiveDosage                                    CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "additive_dosage"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeEthanolBlendsE16ToE84                             CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "ethanol_blends_e16_to_e84"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeLowOctaneUnleaded                                 CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "low_octane_unleaded"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBlendedDiesel1And2                                CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "blended_diesel_1_and_2"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeOffRoadRegularNonTaxable                          CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "off_road_regular_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeOffRoadMidOrPlusNonTaxable                        CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "off_road_mid_or_plus_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeOffRoadPremiumOrSuperNonTaxable                   CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "off_road_premium_or_super_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeOffRoadMidOrPlus2NonTaxable                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "off_road_mid_or_plus_2_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeOffRoadPremiumOrSuper2NonTaxable                  CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "off_road_premium_or_super_2_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRecreationalFuel90Octane                          CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "recreational_fuel_90_octane"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeHydrogenH35                                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "hydrogen_h35"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeHydrogenH70                                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "hydrogen_h70"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRenewableDieselR95OrGreaterOffRoadNonTaxable      CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "renewable_diesel_r95_or_greater_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend1OffRoadNonTaxable                  CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "biodiesel_blend_1_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend75OffRoadNonTaxable                 CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "biodiesel_blend_75_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend99OffRoadNonTaxable                 CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "biodiesel_blend_99_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend100OffRoadNonTaxable                CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "biodiesel_blend_100_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRenewableDieselBiodiesel6To20OffRoadNonTaxable    CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "renewable_diesel_biodiesel_6_to_20_off_road_non_taxable"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRenewableDieselR25HydrotreatedVegetableOil25Blend CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "renewable_diesel_r25_hydrotreated_vegetable_oil_25_blend"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeElectricVehicleChargingLevel4_800Volt             CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "electric_vehicle_charging_level_4_800_volt"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeElectricVehicleChargingLevel5Megawatt             CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "electric_vehicle_charging_level_5_megawatt"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeHydrotreatedVegetableOil100                       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "hydrotreated_vegetable_oil_100"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBioCompressedNaturalGas                           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "bio_compressed_natural_gas"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMiscellaneousOtherFuel                            CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType = "miscellaneous_other_fuel"
+)
+
+func (r CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelType) IsKnown() bool {
+	switch r {
+	case CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegular, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlus, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuper, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlus2, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuper2, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegularEthanol5BlendNonUs, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlusEthanol5BlendNonUs, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuperEthanol5BlendNonUs, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeEthanol7_7Blend, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlus2Ethanol5BlendNonUs, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeGreenGasolineRegular, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeGreenGasolineMidOrPlus, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeGreenGasolinePremiumOrSuper, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegularDiesel2, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumDiesel2, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegularDiesel1, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeCompressedNaturalGas, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeLiquidPropaneGas, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeLiquidNaturalGas, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeE85, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegularReformulated, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlusReformulated, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuperReformulated, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlus2Reformulated, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuper2Reformulated, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDieselOffRoad1_2NonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDieselOffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlendOffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRacingFuel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlus2Ethanol10Blend, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuper2Ethanol10Blend, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlusEthanol2_15Blend, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuperEthanol2_15Blend, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuper2Ethanol5BlendNonUs, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegularEthanol10Blend, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlusEthanol10Blend, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuperEthanol10Blend, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB2DieselBlend2Biodiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB5DieselBlend5Biodiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB10DieselBlend10Biodiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB11DieselBlend11Biodiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB15DieselBlend15Biodiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB20DieselBlend20Biodiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB100DieselBlend100Biodiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB1DieselBlend1Biodiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAdditizedDiesel2, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAdditizedDiesel3, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB7DieselBlend7BiodieselNonUs, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB7PremiumDieselBlend7BiodieselNonUs, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRenewableDieselR95OrGreater, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRenewableDieselBiodiesel6To20, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDieselExhaustFluidPump, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumDiesel1, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRegularEthanol15Blend, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMidOrPlusEthanol15Blend, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumOrSuperEthanol15Blend, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumDieselBlendLessThan20Biodiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypePremiumDieselBlend20OrMoreBiodiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB75DieselBlend75Biodiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeB99DieselBlend99Biodiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeReservedForPreauthorizationUseOnly, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeUndefinedFuelReservedForProprietaryUse, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMiscellaneousFuel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeJetFuel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAviationFuelRegular, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAviationFuelPremium, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAviationFuelJp8, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAviationFuel4, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAviationFuel5, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiojetDiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAviationBiofuelGasoline, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeUndefinedAviationFuelReservedForProprietaryUse, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMiscellaneousAviationFuel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineFuel1, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineFuel2, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineFuel3, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineFuel4, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineFuel5, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineOther, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMarineDiesel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMiscellaneousMarineFuel, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeKeroseneLowSulfur, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeWhiteGas, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeHeatingOil, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeOtherFuelNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeKeroseneUltraLowSulfur, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeKeroseneLowSulfurNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeKeroseneUltraLowSulfurNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeElectricVehicleChargingLevel1_110Volt, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeElectricVehicleChargingLevel2_240Volt, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeElectricVehicleChargingLevel3_480Volt, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend2OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend5OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend10OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend11OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend15OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend20OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDiesel1OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDiesel2OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDiesel1PremiumOffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeDiesel2PremiumOffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeAdditiveDosage, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeEthanolBlendsE16ToE84, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeLowOctaneUnleaded, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBlendedDiesel1And2, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeOffRoadRegularNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeOffRoadMidOrPlusNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeOffRoadPremiumOrSuperNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeOffRoadMidOrPlus2NonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeOffRoadPremiumOrSuper2NonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRecreationalFuel90Octane, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeHydrogenH35, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeHydrogenH70, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRenewableDieselR95OrGreaterOffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend1OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend75OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend99OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBiodieselBlend100OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRenewableDieselBiodiesel6To20OffRoadNonTaxable, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeRenewableDieselR25HydrotreatedVegetableOil25Blend, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeElectricVehicleChargingLevel4_800Volt, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeElectricVehicleChargingLevel5Megawatt, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeHydrotreatedVegetableOil100, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeBioCompressedNaturalGas, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelTypeMiscellaneousOtherFuel:
+		return true
+	}
+	return false
+}
+
+// The unit of measure for the fuel quantity.
+type CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasure string
+
+const (
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasureLiter           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasure = "liter"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasureUsGallon        CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasure = "us_gallon"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasureImperialGallon  CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasure = "imperial_gallon"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasureKilogram        CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasure = "kilogram"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasurePound           CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasure = "pound"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasureChargingMinutes CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasure = "charging_minutes"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasureKilowattHour    CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasure = "kilowatt_hour"
+)
+
+func (r CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasure) IsKnown() bool {
+	switch r {
+	case CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasureLiter, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasureUsGallon, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasureImperialGallon, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasureKilogram, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasurePound, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasureChargingMinutes, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetFuelUnitOfMeasureKilowattHour:
+		return true
+	}
+	return false
+}
+
+// The type of fleet purchase.
+type CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseType string
+
+const (
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseTypeFuelPurchase                      CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseType = "fuel_purchase"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseTypeNonFuelPurchase                   CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseType = "non_fuel_purchase"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseTypeFuelAndNonFuelPurchase            CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseType = "fuel_and_non_fuel_purchase"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseTypeFuelPurchaseWithMultipleFuelTypes CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseType = "fuel_purchase_with_multiple_fuel_types"
+)
+
+func (r CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseType) IsKnown() bool {
+	switch r {
+	case CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseTypeFuelPurchase, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseTypeNonFuelPurchase, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseTypeFuelAndNonFuelPurchase, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetPurchaseTypeFuelPurchaseWithMultipleFuelTypes:
+		return true
+	}
+	return false
+}
+
+// The type of service provided.
+type CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetServiceType string
+
+const (
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetServiceTypeFullService       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetServiceType = "full_service"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetServiceTypeSelfService       CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetServiceType = "self_service"
+	CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetServiceTypeHighSpeedDispense CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetServiceType = "high_speed_dispense"
+)
+
+func (r CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetServiceType) IsKnown() bool {
+	switch r {
+	case CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetServiceTypeFullService, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetServiceTypeSelfService, CardPaymentElementsCardFuelConfirmationNetworkDetailsVisaFleetServiceTypeHighSpeedDispense:
 		return true
 	}
 	return false
@@ -10150,6 +10646,10 @@ type CardPaymentElementsCardValidationNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator CardPaymentElementsCardValidationNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet CardPaymentElementsCardValidationNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode CardPaymentElementsCardValidationNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -10169,6 +10669,7 @@ type CardPaymentElementsCardValidationNetworkDetailsVisa struct {
 // metadata for the struct [CardPaymentElementsCardValidationNetworkDetailsVisa]
 type cardPaymentElementsCardValidationNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -10206,6 +10707,35 @@ func (r CardPaymentElementsCardValidationNetworkDetailsVisaElectronicCommerceInd
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type CardPaymentElementsCardValidationNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                        `json:"odometer_reading" api:"required,nullable"`
+	JSON            cardPaymentElementsCardValidationNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// cardPaymentElementsCardValidationNetworkDetailsVisaFleetJSON contains the JSON
+// metadata for the struct
+// [CardPaymentElementsCardValidationNetworkDetailsVisaFleet]
+type cardPaymentElementsCardValidationNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *CardPaymentElementsCardValidationNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardPaymentElementsCardValidationNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card

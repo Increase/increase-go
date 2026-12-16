@@ -496,13 +496,14 @@ const (
 	FednowTransferRejectionRejectReasonCodeInvalidCreditorAddress                        FednowTransferRejectionRejectReasonCode = "invalid_creditor_address"
 	FednowTransferRejectionRejectReasonCodeInvalidDebtorAddress                          FednowTransferRejectionRejectReasonCode = "invalid_debtor_address"
 	FednowTransferRejectionRejectReasonCodeTimeout                                       FednowTransferRejectionRejectReasonCode = "timeout"
+	FednowTransferRejectionRejectReasonCodeInstructedAgentSignedOff                      FednowTransferRejectionRejectReasonCode = "instructed_agent_signed_off"
 	FednowTransferRejectionRejectReasonCodeProcessingError                               FednowTransferRejectionRejectReasonCode = "processing_error"
 	FednowTransferRejectionRejectReasonCodeOther                                         FednowTransferRejectionRejectReasonCode = "other"
 )
 
 func (r FednowTransferRejectionRejectReasonCode) IsKnown() bool {
 	switch r {
-	case FednowTransferRejectionRejectReasonCodeAccountClosed, FednowTransferRejectionRejectReasonCodeAccountBlocked, FednowTransferRejectionRejectReasonCodeInvalidCreditorAccountType, FednowTransferRejectionRejectReasonCodeInvalidCreditorAccountNumber, FednowTransferRejectionRejectReasonCodeInvalidCreditorFinancialInstitutionIdentifier, FednowTransferRejectionRejectReasonCodeEndCustomerDeceased, FednowTransferRejectionRejectReasonCodeNarrative, FednowTransferRejectionRejectReasonCodeTransactionForbidden, FednowTransferRejectionRejectReasonCodeTransactionTypeNotSupported, FednowTransferRejectionRejectReasonCodeAmountExceedsBankLimits, FednowTransferRejectionRejectReasonCodeInvalidCreditorAddress, FednowTransferRejectionRejectReasonCodeInvalidDebtorAddress, FednowTransferRejectionRejectReasonCodeTimeout, FednowTransferRejectionRejectReasonCodeProcessingError, FednowTransferRejectionRejectReasonCodeOther:
+	case FednowTransferRejectionRejectReasonCodeAccountClosed, FednowTransferRejectionRejectReasonCodeAccountBlocked, FednowTransferRejectionRejectReasonCodeInvalidCreditorAccountType, FednowTransferRejectionRejectReasonCodeInvalidCreditorAccountNumber, FednowTransferRejectionRejectReasonCodeInvalidCreditorFinancialInstitutionIdentifier, FednowTransferRejectionRejectReasonCodeEndCustomerDeceased, FednowTransferRejectionRejectReasonCodeNarrative, FednowTransferRejectionRejectReasonCodeTransactionForbidden, FednowTransferRejectionRejectReasonCodeTransactionTypeNotSupported, FednowTransferRejectionRejectReasonCodeAmountExceedsBankLimits, FednowTransferRejectionRejectReasonCodeInvalidCreditorAddress, FednowTransferRejectionRejectReasonCodeInvalidDebtorAddress, FednowTransferRejectionRejectReasonCodeTimeout, FednowTransferRejectionRejectReasonCodeInstructedAgentSignedOff, FednowTransferRejectionRejectReasonCodeProcessingError, FednowTransferRejectionRejectReasonCodeOther:
 		return true
 	}
 	return false
