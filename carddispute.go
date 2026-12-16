@@ -3139,6 +3139,8 @@ type CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceived stru
 	MerchantCancellation CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedMerchantCancellation `json:"merchant_cancellation" api:"required,nullable"`
 	// Merchant resolution attempted.
 	MerchantResolutionAttempted CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedMerchantResolutionAttempted `json:"merchant_resolution_attempted" api:"required"`
+	// Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
+	NeverDelivered CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedNeverDelivered `json:"never_delivered" api:"required,nullable"`
 	// No cancellation. Present if and only if `cancellation_outcome` is
 	// `no_cancellation`.
 	NoCancellation CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedNoCancellation `json:"no_cancellation" api:"required,nullable"`
@@ -3159,6 +3161,7 @@ type cardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedJSON 
 	LastExpectedReceiptAt                        apijson.Field
 	MerchantCancellation                         apijson.Field
 	MerchantResolutionAttempted                  apijson.Field
+	NeverDelivered                               apijson.Field
 	NoCancellation                               apijson.Field
 	PurchaseInfoAndExplanation                   apijson.Field
 	raw                                          string
@@ -3374,11 +3377,12 @@ type CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliv
 const (
 	CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliveryIssueDelayed                  CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliveryIssue = "delayed"
 	CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliveryIssueDeliveredToWrongLocation CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliveryIssue = "delivered_to_wrong_location"
+	CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliveryIssueNeverDelivered           CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliveryIssue = "never_delivered"
 )
 
 func (r CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliveryIssue) IsKnown() bool {
 	switch r {
-	case CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliveryIssueDelayed, CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliveryIssueDeliveredToWrongLocation:
+	case CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliveryIssueDelayed, CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliveryIssueDeliveredToWrongLocation, CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedDeliveryIssueNeverDelivered:
 		return true
 	}
 	return false
@@ -3423,6 +3427,27 @@ func (r CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedMe
 		return true
 	}
 	return false
+}
+
+// Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
+type CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedNeverDelivered struct {
+	JSON cardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedNeverDeliveredJSON `json:"-"`
+}
+
+// cardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedNeverDeliveredJSON
+// contains the JSON metadata for the struct
+// [CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedNeverDelivered]
+type cardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedNeverDeliveredJSON struct {
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *CardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedNeverDelivered) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardDisputeVisaUserSubmissionsChargebackConsumerMerchandiseNotReceivedNeverDeliveredJSON) RawJSON() string {
+	return r.raw
 }
 
 // No cancellation. Present if and only if `cancellation_outcome` is
@@ -5673,6 +5698,8 @@ type CardDisputeNewParamsVisaConsumerMerchandiseNotReceived struct {
 	// Merchant cancellation. Required if and only if `cancellation_outcome` is
 	// `merchant_cancellation`.
 	MerchantCancellation param.Field[CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedMerchantCancellation] `json:"merchant_cancellation"`
+	// Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+	NeverDelivered param.Field[CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedNeverDelivered] `json:"never_delivered"`
 	// No cancellation. Required if and only if `cancellation_outcome` is
 	// `no_cancellation`.
 	NoCancellation param.Field[CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedNoCancellation] `json:"no_cancellation"`
@@ -5705,11 +5732,12 @@ type CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssue string
 const (
 	CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssueDelayed                  CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssue = "delayed"
 	CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssueDeliveredToWrongLocation CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssue = "delivered_to_wrong_location"
+	CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssueNeverDelivered           CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssue = "never_delivered"
 )
 
 func (r CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssue) IsKnown() bool {
 	switch r {
-	case CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssueDelayed, CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssueDeliveredToWrongLocation:
+	case CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssueDelayed, CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssueDeliveredToWrongLocation, CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedDeliveryIssueNeverDelivered:
 		return true
 	}
 	return false
@@ -5830,6 +5858,14 @@ type CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedMerchantCancellation 
 }
 
 func (r CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedMerchantCancellation) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+type CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedNeverDelivered struct {
+}
+
+func (r CardDisputeNewParamsVisaConsumerMerchandiseNotReceivedNeverDelivered) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
@@ -7656,6 +7692,8 @@ type CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotRe
 	// Merchant cancellation. Required if and only if `cancellation_outcome` is
 	// `merchant_cancellation`.
 	MerchantCancellation param.Field[CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedMerchantCancellation] `json:"merchant_cancellation"`
+	// Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+	NeverDelivered param.Field[CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedNeverDelivered] `json:"never_delivered"`
 	// No cancellation. Required if and only if `cancellation_outcome` is
 	// `no_cancellation`.
 	NoCancellation param.Field[CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedNoCancellation] `json:"no_cancellation"`
@@ -7688,11 +7726,12 @@ type CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotRe
 const (
 	CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedDeliveryIssueDelayed                  CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedDeliveryIssue = "delayed"
 	CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedDeliveryIssueDeliveredToWrongLocation CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedDeliveryIssue = "delivered_to_wrong_location"
+	CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedDeliveryIssueNeverDelivered           CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedDeliveryIssue = "never_delivered"
 )
 
 func (r CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedDeliveryIssue) IsKnown() bool {
 	switch r {
-	case CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedDeliveryIssueDelayed, CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedDeliveryIssueDeliveredToWrongLocation:
+	case CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedDeliveryIssueDelayed, CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedDeliveryIssueDeliveredToWrongLocation, CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedDeliveryIssueNeverDelivered:
 		return true
 	}
 	return false
@@ -7813,6 +7852,14 @@ type CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotRe
 }
 
 func (r CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedMerchantCancellation) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+type CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedNeverDelivered struct {
+}
+
+func (r CardDisputeSubmitUserSubmissionParamsVisaChargebackConsumerMerchandiseNotReceivedNeverDelivered) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
