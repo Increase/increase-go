@@ -507,11 +507,11 @@ type CheckTransferPhysicalCheck struct {
 	Memo string `json:"memo" api:"required,nullable"`
 	// The descriptor that will be printed on the letter included with the check.
 	Note string `json:"note" api:"required,nullable"`
-	// The payee of the check. This will be printed in the Pay to the Order Of portion
-	// of the check.
+	// Identifies who the check is payable to. Each element represents a line. The
+	// lines are printed in the Pay to the Order Of section of the check.
 	Payee []CheckTransferPhysicalCheckPayee `json:"payee" api:"required"`
-	// The payer of the check. This will be printed on the top-left portion of the
-	// check.
+	// Identifies who is paying the check. Each element represents a line. The lines
+	// are printed in the top-left corner of the check.
 	Payer []CheckTransferPhysicalCheckPayer `json:"payer" api:"required"`
 	// The identifier of the Physical Check Batch that this check is a part of.
 	PhysicalCheckBatchID string `json:"physical_check_batch_id" api:"required,nullable"`
@@ -646,20 +646,20 @@ func (r checkTransferPhysicalCheckPayerJSON) RawJSON() string {
 
 // The return address to be printed on the check.
 type CheckTransferPhysicalCheckReturnAddress struct {
-	// The city of the check's destination.
+	// The city of the return address.
 	City string `json:"city" api:"required"`
-	// The street address of the check's destination.
+	// The first line of the return address.
 	Line1 string `json:"line1" api:"required"`
-	// The second line of the address of the check's destination.
+	// The second line of the return address.
 	Line2 string `json:"line2" api:"required,nullable"`
 	// The name component of the check's return address.
 	Name string `json:"name" api:"required"`
 	// The shipper's phone number to be used in case of delivery issues. Only used for
 	// FedEx overnight shipping.
 	Phone string `json:"phone" api:"required,nullable"`
-	// The postal code of the check's destination.
+	// The postal code of the return address.
 	PostalCode string `json:"postal_code" api:"required"`
-	// The state of the check's destination.
+	// The state of the return address.
 	State string                                      `json:"state" api:"required"`
 	JSON  checkTransferPhysicalCheckReturnAddressJSON `json:"-"`
 }
@@ -1103,13 +1103,12 @@ type CheckTransferNewParamsPhysicalCheck struct {
 	MailingAddress param.Field[CheckTransferNewParamsPhysicalCheckMailingAddress] `json:"mailing_address" api:"required"`
 	// The descriptor that will be printed on the memo field on the check.
 	Memo param.Field[string] `json:"memo" api:"required"`
-	// The payee of the check. This will be printed in the Pay to the Order Of portion
-	// of the check. This should be an array of up to 4 elements, each of which
-	// represents a line of the payee.
+	// Identifies who the check is payable to. Each element represents a line. The
+	// lines are printed in the Pay to the Order Of section of the check. Up to 4 lines
+	// can be provided.
 	Payee param.Field[[]CheckTransferNewParamsPhysicalCheckPayee] `json:"payee" api:"required"`
-	// The payer of the check. This will be printed on the top-left portion of the
-	// check. This should be an array of up to 4 elements, each of which represents a
-	// line of the payer.
+	// Identifies who is paying the check. Each element represents a line. The lines
+	// are printed in the top-left corner of the check. Up to 4 lines can be provided.
 	Payer param.Field[[]CheckTransferNewParamsPhysicalCheckPayer] `json:"payer" api:"required"`
 	// The ID of a File to be attached to the check. This must have
 	// `purpose: check_attachment`. For details on pricing and restrictions, see
@@ -1172,7 +1171,7 @@ func (r CheckTransferNewParamsPhysicalCheckMailingAddress) MarshalJSON() (data [
 }
 
 type CheckTransferNewParamsPhysicalCheckPayee struct {
-	// The contents of the line.
+	// The contents of the line. The content will not wrap.
 	Contents param.Field[string] `json:"contents" api:"required"`
 }
 
@@ -1181,7 +1180,7 @@ func (r CheckTransferNewParamsPhysicalCheckPayee) MarshalJSON() (data []byte, er
 }
 
 type CheckTransferNewParamsPhysicalCheckPayer struct {
-	// The contents of the line.
+	// The contents of the line. The content will not wrap.
 	Contents param.Field[string] `json:"contents" api:"required"`
 }
 
