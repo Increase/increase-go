@@ -154,8 +154,6 @@ type Account struct {
 	// a decimal number. For example, a 1% interest rate would be represented as
 	// "0.01".
 	InterestRate string `json:"interest_rate" api:"required"`
-	// The Account's loan-related information, if the Account is a loan account.
-	Loan AccountLoan `json:"loan" api:"required,nullable"`
 	// The name you choose for the Account.
 	Name string `json:"name" api:"required"`
 	// The identifier of the Program determining the compliance and commercial terms of
@@ -183,7 +181,6 @@ type accountJSON struct {
 	IdempotencyKey        apijson.Field
 	InformationalEntityID apijson.Field
 	InterestRate          apijson.Field
-	Loan                  apijson.Field
 	Name                  apijson.Field
 	ProgramID             apijson.Field
 	Status                apijson.Field
@@ -250,57 +247,6 @@ func (r AccountFunding) IsKnown() bool {
 	return false
 }
 
-// The Account's loan-related information, if the Account is a loan account.
-type AccountLoan struct {
-	// The maximum amount of money that can be borrowed on the Account.
-	CreditLimit int64 `json:"credit_limit" api:"required"`
-	// The number of days after the statement date that the Account can be past due
-	// before being considered delinquent.
-	GracePeriodDays int64 `json:"grace_period_days" api:"required"`
-	// The date on which the loan matures.
-	MaturityDate time.Time `json:"maturity_date" api:"required,nullable" format:"date"`
-	// The day of the month on which the loan statement is generated.
-	StatementDayOfMonth int64 `json:"statement_day_of_month" api:"required"`
-	// The type of payment for the loan.
-	StatementPaymentType AccountLoanStatementPaymentType `json:"statement_payment_type" api:"required"`
-	ExtraFields          map[string]interface{}          `json:"-" api:"extrafields"`
-	JSON                 accountLoanJSON                 `json:"-"`
-}
-
-// accountLoanJSON contains the JSON metadata for the struct [AccountLoan]
-type accountLoanJSON struct {
-	CreditLimit          apijson.Field
-	GracePeriodDays      apijson.Field
-	MaturityDate         apijson.Field
-	StatementDayOfMonth  apijson.Field
-	StatementPaymentType apijson.Field
-	raw                  string
-	ExtraFields          map[string]apijson.Field
-}
-
-func (r *AccountLoan) UnmarshalJSON(data []byte) (err error) {
-	return apijson.UnmarshalRoot(data, r)
-}
-
-func (r accountLoanJSON) RawJSON() string {
-	return r.raw
-}
-
-// The type of payment for the loan.
-type AccountLoanStatementPaymentType string
-
-const (
-	AccountLoanStatementPaymentTypeBalance AccountLoanStatementPaymentType = "balance"
-)
-
-func (r AccountLoanStatementPaymentType) IsKnown() bool {
-	switch r {
-	case AccountLoanStatementPaymentTypeBalance:
-		return true
-	}
-	return false
-}
-
 // The status of the Account.
 type AccountStatus string
 
@@ -344,8 +290,6 @@ type BalanceLookup struct {
 	// The Account's current balance, representing the sum of all posted Transactions
 	// on the Account.
 	CurrentBalance int64 `json:"current_balance" api:"required"`
-	// The loan balances for the Account.
-	Loan BalanceLookupLoan `json:"loan" api:"required,nullable"`
 	// A constant representing the object's type. For this resource it will always be
 	// `balance_lookup`.
 	Type        BalanceLookupType      `json:"type" api:"required"`
@@ -358,7 +302,6 @@ type balanceLookupJSON struct {
 	AccountID        apijson.Field
 	AvailableBalance apijson.Field
 	CurrentBalance   apijson.Field
-	Loan             apijson.Field
 	Type             apijson.Field
 	raw              string
 	ExtraFields      map[string]apijson.Field
@@ -369,45 +312,6 @@ func (r *BalanceLookup) UnmarshalJSON(data []byte) (err error) {
 }
 
 func (r balanceLookupJSON) RawJSON() string {
-	return r.raw
-}
-
-// The loan balances for the Account.
-type BalanceLookupLoan struct {
-	// The fees on the loan that are due and unpaid.
-	DueFees int64 `json:"due_fees" api:"required,nullable"`
-	// The interest on the loan that is due and unpaid.
-	DueInterest int64 `json:"due_interest" api:"required,nullable"`
-	// The principal on the loan that is due and unpaid.
-	DuePrincipal int64 `json:"due_principal" api:"required,nullable"`
-	// The fees on the loan that are not yet due.
-	NotDueFees int64 `json:"not_due_fees" api:"required,nullable"`
-	// The interest on the loan that is not yet due.
-	NotDueInterest int64 `json:"not_due_interest" api:"required,nullable"`
-	// The principal on the loan that is not yet due.
-	NotDuePrincipal int64                  `json:"not_due_principal" api:"required,nullable"`
-	ExtraFields     map[string]interface{} `json:"-" api:"extrafields"`
-	JSON            balanceLookupLoanJSON  `json:"-"`
-}
-
-// balanceLookupLoanJSON contains the JSON metadata for the struct
-// [BalanceLookupLoan]
-type balanceLookupLoanJSON struct {
-	DueFees         apijson.Field
-	DueInterest     apijson.Field
-	DuePrincipal    apijson.Field
-	NotDueFees      apijson.Field
-	NotDueInterest  apijson.Field
-	NotDuePrincipal apijson.Field
-	raw             string
-	ExtraFields     map[string]apijson.Field
-}
-
-func (r *BalanceLookupLoan) UnmarshalJSON(data []byte) (err error) {
-	return apijson.UnmarshalRoot(data, r)
-}
-
-func (r balanceLookupLoanJSON) RawJSON() string {
 	return r.raw
 }
 
@@ -437,8 +341,8 @@ type AccountNewParams struct {
 	// The identifier of an Entity that, while not owning the Account, is associated
 	// with its activity. This is generally the beneficiary of the funds.
 	InformationalEntityID param.Field[string] `json:"informational_entity_id"`
-	// The loan details for the account.
-	Loan param.Field[AccountNewParamsLoan] `json:"loan"`
+	// The Loan that will fund the Account. Required if `funding` is `loan`.
+	Loan param.Field[map[string]interface{}] `json:"loan"`
 	// The identifier for the Program that this Account falls under. Required if your
 	// Group operates more than one Program. List your [Programs](#programs) to find
 	// their identifiers.
@@ -465,59 +369,12 @@ func (r AccountNewParamsFunding) IsKnown() bool {
 	return false
 }
 
-// The loan details for the account.
-type AccountNewParamsLoan struct {
-	// The maximum amount of money that can be drawn from the Account.
-	CreditLimit param.Field[int64] `json:"credit_limit" api:"required"`
-	// The number of days after the statement date that the Account can be past due
-	// before being considered delinquent.
-	GracePeriodDays param.Field[int64] `json:"grace_period_days"`
-	// The date on which the loan matures.
-	MaturityDate param.Field[time.Time] `json:"maturity_date" format:"date"`
-	// The day of the month on which the loan statement is generated.
-	StatementDayOfMonth param.Field[int64] `json:"statement_day_of_month"`
-	// The type of statement payment for the account.
-	StatementPaymentType param.Field[AccountNewParamsLoanStatementPaymentType] `json:"statement_payment_type"`
-	ExtraFields          map[string]interface{}                                `json:"-,extras"`
-}
-
-func (r AccountNewParamsLoan) MarshalJSON() (data []byte, err error) {
-	return apijson.MarshalRoot(r)
-}
-
-// The type of statement payment for the account.
-type AccountNewParamsLoanStatementPaymentType string
-
-const (
-	AccountNewParamsLoanStatementPaymentTypeBalance AccountNewParamsLoanStatementPaymentType = "balance"
-)
-
-func (r AccountNewParamsLoanStatementPaymentType) IsKnown() bool {
-	switch r {
-	case AccountNewParamsLoanStatementPaymentTypeBalance:
-		return true
-	}
-	return false
-}
-
 type AccountUpdateParams struct {
-	// The loan details for the account.
-	Loan param.Field[AccountUpdateParamsLoan] `json:"loan"`
 	// The new name of the Account.
 	Name param.Field[string] `json:"name"`
 }
 
 func (r AccountUpdateParams) MarshalJSON() (data []byte, err error) {
-	return apijson.MarshalRoot(r)
-}
-
-// The loan details for the account.
-type AccountUpdateParamsLoan struct {
-	// The maximum amount of money that can be drawn from the Account.
-	CreditLimit param.Field[int64] `json:"credit_limit" api:"required"`
-}
-
-func (r AccountUpdateParamsLoan) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 

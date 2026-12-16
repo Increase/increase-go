@@ -69,6 +69,7 @@ type Client struct {
 	Events                                    *EventService
 	EventSubscriptions                        *EventSubscriptionService
 	RealTimeDecisions                         *RealTimeDecisionService
+	SecurityAuditLogs                         *SecurityAuditLogService
 	IntrafiAccountEnrollments                 *IntrafiAccountEnrollmentService
 	IntrafiBalances                           *IntrafiBalanceService
 	IntrafiExclusions                         *IntrafiExclusionService
@@ -164,6 +165,7 @@ func NewClient(opts ...option.RequestOption) (r *Client) {
 	r.Events = NewEventService(opts...)
 	r.EventSubscriptions = NewEventSubscriptionService(opts...)
 	r.RealTimeDecisions = NewRealTimeDecisionService(opts...)
+	r.SecurityAuditLogs = NewSecurityAuditLogService(opts...)
 	r.IntrafiAccountEnrollments = NewIntrafiAccountEnrollmentService(opts...)
 	r.IntrafiBalances = NewIntrafiBalanceService(opts...)
 	r.IntrafiExclusions = NewIntrafiExclusionService(opts...)
