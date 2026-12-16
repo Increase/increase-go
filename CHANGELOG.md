@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.634.0](https://github.com/Increase/increase-go/compare/v0.633.0...v0.634.0) (2026-12-16)
+
+
+### Features
+
+* **api:** api update ([#1623](https://github.com/Increase/increase-go/issues/1623)) ([8b6d6fe](https://github.com/Increase/increase-go/commit/8b6d6fefa0ce2b12374a7a4019cadcd4d241bfdb))
+
 ## [0.633.0](https://github.com/Increase/increase-go/compare/v0.632.0...v0.633.0) (2026-12-15)
 
 
