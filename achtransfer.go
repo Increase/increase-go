@@ -940,7 +940,7 @@ type ACHTransferReturn struct {
 	// circumstances.
 	AddendaInformation string `json:"addenda_information" api:"required,nullable"`
 	// The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-	// the transfer was created.
+	// the return was created.
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	// The three character ACH return code, in the range R01 to R85.
 	RawReturnReasonCode string `json:"raw_return_reason_code" api:"required"`

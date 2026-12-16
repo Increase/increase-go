@@ -74,7 +74,8 @@ type SimulationInboundWireDrawdownRequestNewParams struct {
 	// A free-form address field set by the sender representing the second line of the
 	// debtor's address.
 	DebtorAddressLine2 param.Field[string] `json:"debtor_address_line2"`
-	// A free-form address field set by the sender.
+	// A free-form address field set by the sender representing the third line of the
+	// debtor's address.
 	DebtorAddressLine3 param.Field[string] `json:"debtor_address_line3"`
 	// A free-form name field set by the sender representing the debtor's name.
 	DebtorName param.Field[string] `json:"debtor_name"`

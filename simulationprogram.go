@@ -53,7 +53,7 @@ type SimulationProgramNewParams struct {
 	// Whether opening a loan Account under this Program requires an accepted Loan
 	// Offer. Requires `lending_maximum_extendable_credit`. Defaults to `false`.
 	LoanAccountsRequireLoanOffers param.Field[bool] `json:"loan_accounts_require_loan_offers"`
-	// The identifier of the Account the Program should be added to.
+	// The identifier of the Account to use as the Program's reserve account.
 	ReserveAccountID param.Field[string] `json:"reserve_account_id"`
 }
 

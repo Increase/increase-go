@@ -268,8 +268,8 @@ type PendingTransactionSource struct {
 	// An Inbound Wire Transfer Reversal is created when Increase has received a wire
 	// and the User requests that it be reversed.
 	InboundWireTransferReversal PendingTransactionSourceInboundWireTransferReversal `json:"inbound_wire_transfer_reversal" api:"nullable"`
-	// If the category of this Transaction source is equal to `other`, this field will
-	// contain an empty object, otherwise it will contain null.
+	// If the category of this object is equal to `other`, this field will contain an
+	// empty object, otherwise it will contain null.
 	Other PendingTransactionSourceOther `json:"other" api:"nullable"`
 	// A Real-Time Payments Transfer Instruction object. This field will be present in
 	// the JSON response if and only if `category` is equal to
@@ -1242,6 +1242,10 @@ type PendingTransactionSourceCardAuthorizationNetworkDetailsVisa struct {
 	// in obtaining the customer's payment credential. For mail or telephone order
 	// transactions, identifies the type of mail or telephone order.
 	ElectronicCommerceIndicator PendingTransactionSourceCardAuthorizationNetworkDetailsVisaElectronicCommerceIndicator `json:"electronic_commerce_indicator" api:"required,nullable"`
+	// Fleet details reported by the merchant with the authorization request. The
+	// quantity and type of fuel are not known until fueling completes and are reported
+	// on the Card Fuel Confirmation and Card Settlement.
+	Fleet PendingTransactionSourceCardAuthorizationNetworkDetailsVisaFleet `json:"fleet" api:"required,nullable"`
 	// The method used to enter the cardholder's primary account number and card
 	// expiration date.
 	PointOfServiceEntryMode PendingTransactionSourceCardAuthorizationNetworkDetailsVisaPointOfServiceEntryMode `json:"point_of_service_entry_mode" api:"required,nullable"`
@@ -1262,6 +1266,7 @@ type PendingTransactionSourceCardAuthorizationNetworkDetailsVisa struct {
 // [PendingTransactionSourceCardAuthorizationNetworkDetailsVisa]
 type pendingTransactionSourceCardAuthorizationNetworkDetailsVisaJSON struct {
 	ElectronicCommerceIndicator apijson.Field
+	Fleet                       apijson.Field
 	PointOfServiceEntryMode     apijson.Field
 	StandInProcessingReason     apijson.Field
 	TerminalEntryCapability     apijson.Field
@@ -1299,6 +1304,35 @@ func (r PendingTransactionSourceCardAuthorizationNetworkDetailsVisaElectronicCom
 		return true
 	}
 	return false
+}
+
+// Fleet details reported by the merchant with the authorization request. The
+// quantity and type of fuel are not known until fueling completes and are reported
+// on the Card Fuel Confirmation and Card Settlement.
+type PendingTransactionSourceCardAuthorizationNetworkDetailsVisaFleet struct {
+	// The driver or vehicle identifier entered at the terminal.
+	DriverOrVehicleIdentifier string `json:"driver_or_vehicle_identifier" api:"required,nullable"`
+	// The odometer reading entered at the terminal.
+	OdometerReading int64                                                                `json:"odometer_reading" api:"required,nullable"`
+	JSON            pendingTransactionSourceCardAuthorizationNetworkDetailsVisaFleetJSON `json:"-"`
+}
+
+// pendingTransactionSourceCardAuthorizationNetworkDetailsVisaFleetJSON contains
+// the JSON metadata for the struct
+// [PendingTransactionSourceCardAuthorizationNetworkDetailsVisaFleet]
+type pendingTransactionSourceCardAuthorizationNetworkDetailsVisaFleetJSON struct {
+	DriverOrVehicleIdentifier apijson.Field
+	OdometerReading           apijson.Field
+	raw                       string
+	ExtraFields               map[string]apijson.Field
+}
+
+func (r *PendingTransactionSourceCardAuthorizationNetworkDetailsVisaFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r pendingTransactionSourceCardAuthorizationNetworkDetailsVisaFleetJSON) RawJSON() string {
+	return r.raw
 }
 
 // The method used to enter the cardholder's primary account number and card
@@ -1445,8 +1479,8 @@ type PendingTransactionSourceCardAuthorizationSchemeFee struct {
 	// The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
 	// created.
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
-	// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-	// reimbursement.
+	// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+	// currency.
 	Currency PendingTransactionSourceCardAuthorizationSchemeFeesCurrency `json:"currency" api:"required"`
 	// The type of fee being assessed.
 	FeeType PendingTransactionSourceCardAuthorizationSchemeFeesFeeType `json:"fee_type" api:"required"`
@@ -1480,8 +1514,8 @@ func (r pendingTransactionSourceCardAuthorizationSchemeFeeJSON) RawJSON() string
 	return r.raw
 }
 
-// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-// reimbursement.
+// The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+// currency.
 type PendingTransactionSourceCardAuthorizationSchemeFeesCurrency string
 
 const (
@@ -2058,8 +2092,8 @@ func (r pendingTransactionSourceInboundWireTransferReversalJSON) RawJSON() strin
 	return r.raw
 }
 
-// If the category of this Transaction source is equal to `other`, this field will
-// contain an empty object, otherwise it will contain null.
+// If the category of this object is equal to `other`, this field will contain an
+// empty object, otherwise it will contain null.
 type PendingTransactionSourceOther struct {
 	JSON pendingTransactionSourceOtherJSON `json:"-"`
 }
