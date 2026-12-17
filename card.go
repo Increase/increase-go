@@ -180,6 +180,8 @@ type Card struct {
 	BillingAddress CardBillingAddress `json:"billing_address" api:"required"`
 	// The Bank Identification Number (BIN) of the Card.
 	Bin string `json:"bin" api:"required"`
+	// Details about the specific type of card program the Card was created with.
+	CardProgram CardCardProgram `json:"card_program" api:"required"`
 	// The name of the cardholder. Used to respond to Account Name Inquiry requests
 	// from acquirers in Card Validations.
 	CardholderName CardCardholderName `json:"cardholder_name" api:"required,nullable"`
@@ -225,6 +227,7 @@ type cardJSON struct {
 	AuthorizationControls apijson.Field
 	BillingAddress        apijson.Field
 	Bin                   apijson.Field
+	CardProgram           apijson.Field
 	CardholderName        apijson.Field
 	CreatedAt             apijson.Field
 	Description           apijson.Field
@@ -744,6 +747,286 @@ func (r cardBillingAddressJSON) RawJSON() string {
 	return r.raw
 }
 
+// Details about the specific type of card program the Card was created with.
+type CardCardProgram struct {
+	// Details for a Commercial Choice Omni card. Present if and only if `program_type`
+	// is equal to `commercial_choice_omni`.
+	CommercialChoiceOmni CardCardProgramCommercialChoiceOmni `json:"commercial_choice_omni" api:"required,nullable"`
+	// Details for a fleet card. Present if and only if `program_type` is equal to
+	// `fleet`.
+	Fleet CardCardProgramFleet `json:"fleet" api:"required,nullable"`
+	// The type of card.
+	ProgramType CardCardProgramProgramType `json:"program_type" api:"required"`
+	JSON        cardCardProgramJSON        `json:"-"`
+}
+
+// cardCardProgramJSON contains the JSON metadata for the struct [CardCardProgram]
+type cardCardProgramJSON struct {
+	CommercialChoiceOmni apijson.Field
+	Fleet                apijson.Field
+	ProgramType          apijson.Field
+	raw                  string
+	ExtraFields          map[string]apijson.Field
+}
+
+func (r *CardCardProgram) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardCardProgramJSON) RawJSON() string {
+	return r.raw
+}
+
+// Details for a Commercial Choice Omni card. Present if and only if `program_type`
+// is equal to `commercial_choice_omni`.
+type CardCardProgramCommercialChoiceOmni struct {
+	// The interchange rate for the card as a string containing a decimal number. For
+	// example, 2.5% would be represented as "0.025".
+	Rate string                                  `json:"rate" api:"required,nullable"`
+	JSON cardCardProgramCommercialChoiceOmniJSON `json:"-"`
+}
+
+// cardCardProgramCommercialChoiceOmniJSON contains the JSON metadata for the
+// struct [CardCardProgramCommercialChoiceOmni]
+type cardCardProgramCommercialChoiceOmniJSON struct {
+	Rate        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *CardCardProgramCommercialChoiceOmni) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardCardProgramCommercialChoiceOmniJSON) RawJSON() string {
+	return r.raw
+}
+
+// Details for a fleet card. Present if and only if `program_type` is equal to
+// `fleet`.
+type CardCardProgramFleet struct {
+	// The data the terminal prompts the cardholder for when the card is used, in
+	// order. If not present, the cardholder is not prompted.
+	Prompts []CardCardProgramFleetPrompt `json:"prompts" api:"required,nullable"`
+	// Restricts what the card can be used to purchase at fuel merchants. If not
+	// present, the card is not restricted.
+	PurchaseRestrictions CardCardProgramFleetPurchaseRestrictions `json:"purchase_restrictions" api:"required,nullable"`
+	JSON                 cardCardProgramFleetJSON                 `json:"-"`
+}
+
+// cardCardProgramFleetJSON contains the JSON metadata for the struct
+// [CardCardProgramFleet]
+type cardCardProgramFleetJSON struct {
+	Prompts              apijson.Field
+	PurchaseRestrictions apijson.Field
+	raw                  string
+	ExtraFields          map[string]apijson.Field
+}
+
+func (r *CardCardProgramFleet) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardCardProgramFleetJSON) RawJSON() string {
+	return r.raw
+}
+
+type CardCardProgramFleetPrompt struct {
+	// The data to prompt for.
+	Category CardCardProgramFleetPromptsCategory `json:"category" api:"required"`
+	JSON     cardCardProgramFleetPromptJSON      `json:"-"`
+}
+
+// cardCardProgramFleetPromptJSON contains the JSON metadata for the struct
+// [CardCardProgramFleetPrompt]
+type cardCardProgramFleetPromptJSON struct {
+	Category    apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *CardCardProgramFleetPrompt) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardCardProgramFleetPromptJSON) RawJSON() string {
+	return r.raw
+}
+
+// The data to prompt for.
+type CardCardProgramFleetPromptsCategory string
+
+const (
+	CardCardProgramFleetPromptsCategoryGenericIdentifier              CardCardProgramFleetPromptsCategory = "generic_identifier"
+	CardCardProgramFleetPromptsCategoryVehicleIdentifier              CardCardProgramFleetPromptsCategory = "vehicle_identifier"
+	CardCardProgramFleetPromptsCategoryDriverIdentifier               CardCardProgramFleetPromptsCategory = "driver_identifier"
+	CardCardProgramFleetPromptsCategoryOdometerReading                CardCardProgramFleetPromptsCategory = "odometer_reading"
+	CardCardProgramFleetPromptsCategoryTrailerNumber                  CardCardProgramFleetPromptsCategory = "trailer_number"
+	CardCardProgramFleetPromptsCategoryEmployeeNumber                 CardCardProgramFleetPromptsCategory = "employee_number"
+	CardCardProgramFleetPromptsCategoryWorkOrderOrPurchaseOrderNumber CardCardProgramFleetPromptsCategory = "work_order_or_purchase_order_number"
+)
+
+func (r CardCardProgramFleetPromptsCategory) IsKnown() bool {
+	switch r {
+	case CardCardProgramFleetPromptsCategoryGenericIdentifier, CardCardProgramFleetPromptsCategoryVehicleIdentifier, CardCardProgramFleetPromptsCategoryDriverIdentifier, CardCardProgramFleetPromptsCategoryOdometerReading, CardCardProgramFleetPromptsCategoryTrailerNumber, CardCardProgramFleetPromptsCategoryEmployeeNumber, CardCardProgramFleetPromptsCategoryWorkOrderOrPurchaseOrderNumber:
+		return true
+	}
+	return false
+}
+
+// Restricts what the card can be used to purchase at fuel merchants. If not
+// present, the card is not restricted.
+type CardCardProgramFleetPurchaseRestrictions struct {
+	// The categories of products and services the card can be used to purchase.
+	// Purchases in every other category are restricted.
+	AllowedCategories []CardCardProgramFleetPurchaseRestrictionsAllowedCategory `json:"allowed_categories" api:"required"`
+	// The grades of gasoline the card can be used to purchase. If not present, every
+	// grade is allowed.
+	AllowedGasolineGrades []CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGrade `json:"allowed_gasoline_grades" api:"required,nullable"`
+	JSON                  cardCardProgramFleetPurchaseRestrictionsJSON                   `json:"-"`
+}
+
+// cardCardProgramFleetPurchaseRestrictionsJSON contains the JSON metadata for the
+// struct [CardCardProgramFleetPurchaseRestrictions]
+type cardCardProgramFleetPurchaseRestrictionsJSON struct {
+	AllowedCategories     apijson.Field
+	AllowedGasolineGrades apijson.Field
+	raw                   string
+	ExtraFields           map[string]apijson.Field
+}
+
+func (r *CardCardProgramFleetPurchaseRestrictions) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardCardProgramFleetPurchaseRestrictionsJSON) RawJSON() string {
+	return r.raw
+}
+
+type CardCardProgramFleetPurchaseRestrictionsAllowedCategory struct {
+	// The category that is allowed.
+	Category CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory `json:"category" api:"required"`
+	JSON     cardCardProgramFleetPurchaseRestrictionsAllowedCategoryJSON       `json:"-"`
+}
+
+// cardCardProgramFleetPurchaseRestrictionsAllowedCategoryJSON contains the JSON
+// metadata for the struct
+// [CardCardProgramFleetPurchaseRestrictionsAllowedCategory]
+type cardCardProgramFleetPurchaseRestrictionsAllowedCategoryJSON struct {
+	Category    apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *CardCardProgramFleetPurchaseRestrictionsAllowedCategory) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardCardProgramFleetPurchaseRestrictionsAllowedCategoryJSON) RawJSON() string {
+	return r.raw
+}
+
+// The category that is allowed.
+type CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory string
+
+const (
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryGasoline                    CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "gasoline"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryDiesel                      CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "diesel"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryOffRoadFuel                 CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "off_road_fuel"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryElectricVehicleCharging     CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "electric_vehicle_charging"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryNaturalGas                  CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "natural_gas"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryKerosene                    CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "kerosene"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryAviationFuel                CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "aviation_fuel"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMarineFuel                  CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "marine_fuel"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryPackagedFuel                CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "packaged_fuel"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryVehicleProductsAndServices  CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "vehicle_products_and_services"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryAviationProductsAndServices CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "aviation_products_and_services"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMarineProductsAndServices   CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "marine_products_and_services"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMerchandise                 CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "merchandise"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryStoreServices               CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "store_services"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryTobacco                     CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "tobacco"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryAlcohol                     CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "alcohol"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryFood                        CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "food"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryLottery                     CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "lottery"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMoneyOrders                 CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "money_orders"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryHealthAndBeauty             CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "health_and_beauty"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryGeneralPublications         CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "general_publications"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryPrepaidAndBillPay           CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "prepaid_and_bill_pay"
+	CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryCannabinoids                CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "cannabinoids"
+)
+
+func (r CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory) IsKnown() bool {
+	switch r {
+	case CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryGasoline, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryDiesel, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryOffRoadFuel, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryElectricVehicleCharging, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryNaturalGas, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryKerosene, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryAviationFuel, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMarineFuel, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryPackagedFuel, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryVehicleProductsAndServices, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryAviationProductsAndServices, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMarineProductsAndServices, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMerchandise, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryStoreServices, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryTobacco, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryAlcohol, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryFood, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryLottery, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMoneyOrders, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryHealthAndBeauty, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryGeneralPublications, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryPrepaidAndBillPay, CardCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryCannabinoids:
+		return true
+	}
+	return false
+}
+
+type CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGrade struct {
+	// The grade of gasoline that is allowed.
+	Grade CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGrade `json:"grade" api:"required"`
+	JSON  cardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradeJSON   `json:"-"`
+}
+
+// cardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradeJSON contains the
+// JSON metadata for the struct
+// [CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGrade]
+type cardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradeJSON struct {
+	Grade       apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGrade) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r cardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradeJSON) RawJSON() string {
+	return r.raw
+}
+
+// The grade of gasoline that is allowed.
+type CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGrade string
+
+const (
+	CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradeRegular        CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGrade = "regular"
+	CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradeMidOrPlus      CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGrade = "mid_or_plus"
+	CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradePremiumOrSuper CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGrade = "premium_or_super"
+)
+
+func (r CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGrade) IsKnown() bool {
+	switch r {
+	case CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradeRegular, CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradeMidOrPlus, CardCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradePremiumOrSuper:
+		return true
+	}
+	return false
+}
+
+// The type of card.
+type CardCardProgramProgramType string
+
+const (
+	CardCardProgramProgramTypeCorporateCredit          CardCardProgramProgramType = "corporate_credit"
+	CardCardProgramProgramTypeCorporatePrepaid         CardCardProgramProgramType = "corporate_prepaid"
+	CardCardProgramProgramTypeBusinessCredit           CardCardProgramProgramType = "business_credit"
+	CardCardProgramProgramTypeBusinessDebit            CardCardProgramProgramType = "business_debit"
+	CardCardProgramProgramTypeConsumerCredit           CardCardProgramProgramType = "consumer_credit"
+	CardCardProgramProgramTypeConsumerDebit            CardCardProgramProgramType = "consumer_debit"
+	CardCardProgramProgramTypeWorkplaceBenefitsPrepaid CardCardProgramProgramType = "workplace_benefits_prepaid"
+	CardCardProgramProgramTypeFleet                    CardCardProgramProgramType = "fleet"
+	CardCardProgramProgramTypeCommercialChoiceOmni     CardCardProgramProgramType = "commercial_choice_omni"
+	CardCardProgramProgramTypeEmployeeBenefitsPrepaid  CardCardProgramProgramType = "employee_benefits_prepaid"
+)
+
+func (r CardCardProgramProgramType) IsKnown() bool {
+	switch r {
+	case CardCardProgramProgramTypeCorporateCredit, CardCardProgramProgramTypeCorporatePrepaid, CardCardProgramProgramTypeBusinessCredit, CardCardProgramProgramTypeBusinessDebit, CardCardProgramProgramTypeConsumerCredit, CardCardProgramProgramTypeConsumerDebit, CardCardProgramProgramTypeWorkplaceBenefitsPrepaid, CardCardProgramProgramTypeFleet, CardCardProgramProgramTypeCommercialChoiceOmni, CardCardProgramProgramTypeEmployeeBenefitsPrepaid:
+		return true
+	}
+	return false
+}
+
 // The name of the cardholder. Used to respond to Account Name Inquiry requests
 // from acquirers in Card Validations.
 type CardCardholderName struct {
@@ -1085,6 +1368,8 @@ type CardNewParams struct {
 	// [validate the address provided by the acquirer](/documentation/address-verification-system-codes-and-overrides).
 	// If not provided, the address associated with the account's entity will be used.
 	BillingAddress param.Field[CardNewParamsBillingAddress] `json:"billing_address"`
+	// Details about the specific type of card program being created.
+	CardProgram param.Field[CardNewParamsCardProgram] `json:"card_program"`
 	// The name of the cardholder. Used to respond to Account Name Inquiry requests
 	// from acquirers in Card Validations.
 	CardholderName param.Field[CardNewParamsCardholderName] `json:"cardholder_name"`
@@ -1368,6 +1653,196 @@ type CardNewParamsBillingAddress struct {
 
 func (r CardNewParamsBillingAddress) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
+}
+
+// Details about the specific type of card program being created.
+type CardNewParamsCardProgram struct {
+	// The type of card to create.
+	ProgramType param.Field[CardNewParamsCardProgramProgramType] `json:"program_type" api:"required"`
+	// Details for a Commercial Choice Omni card. Required if `program_type` is equal
+	// to `commercial_choice_omni`.
+	CommercialChoiceOmni param.Field[CardNewParamsCardProgramCommercialChoiceOmni] `json:"commercial_choice_omni"`
+	// Details for a fleet card. Required if `program_type` is equal to `fleet`.
+	Fleet param.Field[CardNewParamsCardProgramFleet] `json:"fleet"`
+}
+
+func (r CardNewParamsCardProgram) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// The type of card to create.
+type CardNewParamsCardProgramProgramType string
+
+const (
+	CardNewParamsCardProgramProgramTypeCorporateCredit          CardNewParamsCardProgramProgramType = "corporate_credit"
+	CardNewParamsCardProgramProgramTypeCorporatePrepaid         CardNewParamsCardProgramProgramType = "corporate_prepaid"
+	CardNewParamsCardProgramProgramTypeBusinessCredit           CardNewParamsCardProgramProgramType = "business_credit"
+	CardNewParamsCardProgramProgramTypeBusinessDebit            CardNewParamsCardProgramProgramType = "business_debit"
+	CardNewParamsCardProgramProgramTypeConsumerCredit           CardNewParamsCardProgramProgramType = "consumer_credit"
+	CardNewParamsCardProgramProgramTypeConsumerDebit            CardNewParamsCardProgramProgramType = "consumer_debit"
+	CardNewParamsCardProgramProgramTypeWorkplaceBenefitsPrepaid CardNewParamsCardProgramProgramType = "workplace_benefits_prepaid"
+	CardNewParamsCardProgramProgramTypeFleet                    CardNewParamsCardProgramProgramType = "fleet"
+	CardNewParamsCardProgramProgramTypeCommercialChoiceOmni     CardNewParamsCardProgramProgramType = "commercial_choice_omni"
+	CardNewParamsCardProgramProgramTypeEmployeeBenefitsPrepaid  CardNewParamsCardProgramProgramType = "employee_benefits_prepaid"
+)
+
+func (r CardNewParamsCardProgramProgramType) IsKnown() bool {
+	switch r {
+	case CardNewParamsCardProgramProgramTypeCorporateCredit, CardNewParamsCardProgramProgramTypeCorporatePrepaid, CardNewParamsCardProgramProgramTypeBusinessCredit, CardNewParamsCardProgramProgramTypeBusinessDebit, CardNewParamsCardProgramProgramTypeConsumerCredit, CardNewParamsCardProgramProgramTypeConsumerDebit, CardNewParamsCardProgramProgramTypeWorkplaceBenefitsPrepaid, CardNewParamsCardProgramProgramTypeFleet, CardNewParamsCardProgramProgramTypeCommercialChoiceOmni, CardNewParamsCardProgramProgramTypeEmployeeBenefitsPrepaid:
+		return true
+	}
+	return false
+}
+
+// Details for a Commercial Choice Omni card. Required if `program_type` is equal
+// to `commercial_choice_omni`.
+type CardNewParamsCardProgramCommercialChoiceOmni struct {
+	// The interchange rate for the card as a string containing a decimal number. For
+	// example, 2.5% would be represented as "0.025". The rate must be one of the rates
+	// set up for your program, and is required if your program has more than one.
+	Rate param.Field[string] `json:"rate"`
+}
+
+func (r CardNewParamsCardProgramCommercialChoiceOmni) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// Details for a fleet card. Required if `program_type` is equal to `fleet`.
+type CardNewParamsCardProgramFleet struct {
+	// The data the terminal prompts the cardholder for when the card is used, in
+	// order. The cardholder enters each value as digits and can skip a prompt. If not
+	// provided, the cardholder is not prompted.
+	Prompts param.Field[[]CardNewParamsCardProgramFleetPrompt] `json:"prompts"`
+	// Restricts what the card can be used to purchase at fuel merchants. The
+	// restrictions are enforced by terminals that support Visa Fleet chip cards. If
+	// not provided, the card is not restricted.
+	PurchaseRestrictions param.Field[CardNewParamsCardProgramFleetPurchaseRestrictions] `json:"purchase_restrictions"`
+}
+
+func (r CardNewParamsCardProgramFleet) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+type CardNewParamsCardProgramFleetPrompt struct {
+	// The data to prompt for. Each category can only be prompted for once, and only
+	// one of `generic_identifier`, `vehicle_identifier`, and `driver_identifier` can
+	// be prompted for.
+	Category param.Field[CardNewParamsCardProgramFleetPromptsCategory] `json:"category" api:"required"`
+}
+
+func (r CardNewParamsCardProgramFleetPrompt) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// The data to prompt for. Each category can only be prompted for once, and only
+// one of `generic_identifier`, `vehicle_identifier`, and `driver_identifier` can
+// be prompted for.
+type CardNewParamsCardProgramFleetPromptsCategory string
+
+const (
+	CardNewParamsCardProgramFleetPromptsCategoryGenericIdentifier              CardNewParamsCardProgramFleetPromptsCategory = "generic_identifier"
+	CardNewParamsCardProgramFleetPromptsCategoryVehicleIdentifier              CardNewParamsCardProgramFleetPromptsCategory = "vehicle_identifier"
+	CardNewParamsCardProgramFleetPromptsCategoryDriverIdentifier               CardNewParamsCardProgramFleetPromptsCategory = "driver_identifier"
+	CardNewParamsCardProgramFleetPromptsCategoryOdometerReading                CardNewParamsCardProgramFleetPromptsCategory = "odometer_reading"
+	CardNewParamsCardProgramFleetPromptsCategoryTrailerNumber                  CardNewParamsCardProgramFleetPromptsCategory = "trailer_number"
+	CardNewParamsCardProgramFleetPromptsCategoryEmployeeNumber                 CardNewParamsCardProgramFleetPromptsCategory = "employee_number"
+	CardNewParamsCardProgramFleetPromptsCategoryWorkOrderOrPurchaseOrderNumber CardNewParamsCardProgramFleetPromptsCategory = "work_order_or_purchase_order_number"
+)
+
+func (r CardNewParamsCardProgramFleetPromptsCategory) IsKnown() bool {
+	switch r {
+	case CardNewParamsCardProgramFleetPromptsCategoryGenericIdentifier, CardNewParamsCardProgramFleetPromptsCategoryVehicleIdentifier, CardNewParamsCardProgramFleetPromptsCategoryDriverIdentifier, CardNewParamsCardProgramFleetPromptsCategoryOdometerReading, CardNewParamsCardProgramFleetPromptsCategoryTrailerNumber, CardNewParamsCardProgramFleetPromptsCategoryEmployeeNumber, CardNewParamsCardProgramFleetPromptsCategoryWorkOrderOrPurchaseOrderNumber:
+		return true
+	}
+	return false
+}
+
+// Restricts what the card can be used to purchase at fuel merchants. The
+// restrictions are enforced by terminals that support Visa Fleet chip cards. If
+// not provided, the card is not restricted.
+type CardNewParamsCardProgramFleetPurchaseRestrictions struct {
+	// The categories of products and services the card can be used to purchase.
+	// Purchases in every other category are restricted.
+	AllowedCategories param.Field[[]CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategory] `json:"allowed_categories" api:"required"`
+	// The grades of gasoline the card can be used to purchase. Requires `gasoline` to
+	// be an allowed category. If not provided, every grade is allowed.
+	AllowedGasolineGrades param.Field[[]CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGrade] `json:"allowed_gasoline_grades"`
+}
+
+func (r CardNewParamsCardProgramFleetPurchaseRestrictions) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+type CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategory struct {
+	// The category that is allowed.
+	Category param.Field[CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory] `json:"category" api:"required"`
+}
+
+func (r CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategory) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// The category that is allowed.
+type CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory string
+
+const (
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryGasoline                    CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "gasoline"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryDiesel                      CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "diesel"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryOffRoadFuel                 CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "off_road_fuel"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryElectricVehicleCharging     CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "electric_vehicle_charging"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryNaturalGas                  CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "natural_gas"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryKerosene                    CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "kerosene"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryAviationFuel                CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "aviation_fuel"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMarineFuel                  CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "marine_fuel"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryPackagedFuel                CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "packaged_fuel"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryVehicleProductsAndServices  CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "vehicle_products_and_services"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryAviationProductsAndServices CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "aviation_products_and_services"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMarineProductsAndServices   CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "marine_products_and_services"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMerchandise                 CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "merchandise"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryStoreServices               CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "store_services"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryTobacco                     CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "tobacco"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryAlcohol                     CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "alcohol"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryFood                        CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "food"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryLottery                     CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "lottery"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMoneyOrders                 CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "money_orders"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryHealthAndBeauty             CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "health_and_beauty"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryGeneralPublications         CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "general_publications"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryPrepaidAndBillPay           CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "prepaid_and_bill_pay"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryCannabinoids                CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory = "cannabinoids"
+)
+
+func (r CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategory) IsKnown() bool {
+	switch r {
+	case CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryGasoline, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryDiesel, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryOffRoadFuel, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryElectricVehicleCharging, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryNaturalGas, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryKerosene, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryAviationFuel, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMarineFuel, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryPackagedFuel, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryVehicleProductsAndServices, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryAviationProductsAndServices, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMarineProductsAndServices, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMerchandise, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryStoreServices, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryTobacco, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryAlcohol, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryFood, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryLottery, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryMoneyOrders, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryHealthAndBeauty, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryGeneralPublications, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryPrepaidAndBillPay, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryCannabinoids:
+		return true
+	}
+	return false
+}
+
+type CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGrade struct {
+	// The grade of gasoline that is allowed.
+	Grade param.Field[CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGrade] `json:"grade" api:"required"`
+}
+
+func (r CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGrade) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+// The grade of gasoline that is allowed.
+type CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGrade string
+
+const (
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradeRegular        CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGrade = "regular"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradeMidOrPlus      CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGrade = "mid_or_plus"
+	CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradePremiumOrSuper CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGrade = "premium_or_super"
+)
+
+func (r CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGrade) IsKnown() bool {
+	switch r {
+	case CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradeRegular, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradeMidOrPlus, CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradePremiumOrSuper:
+		return true
+	}
+	return false
 }
 
 // The name of the cardholder. Used to respond to Account Name Inquiry requests
