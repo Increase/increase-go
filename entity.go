@@ -481,16 +481,18 @@ func (r EntityCorporationBeneficialOwnershipExemptionReason) IsKnown() bool {
 type EntityCorporationLegalIdentifier struct {
 	// The category of the legal identifier.
 	Category EntityCorporationLegalIdentifierCategory `json:"category" api:"required"`
+	// The date the legal identifier was issued.
+	IssuedOn time.Time `json:"issued_on" api:"required,nullable" format:"date"`
 	// The legal identifier itself.
-	Value       string                               `json:"value" api:"required"`
-	ExtraFields map[string]interface{}               `json:"-" api:"extrafields"`
-	JSON        entityCorporationLegalIdentifierJSON `json:"-"`
+	Value string                               `json:"value" api:"required"`
+	JSON  entityCorporationLegalIdentifierJSON `json:"-"`
 }
 
 // entityCorporationLegalIdentifierJSON contains the JSON metadata for the struct
 // [EntityCorporationLegalIdentifier]
 type entityCorporationLegalIdentifierJSON struct {
 	Category    apijson.Field
+	IssuedOn    apijson.Field
 	Value       apijson.Field
 	raw         string
 	ExtraFields map[string]apijson.Field
@@ -2200,8 +2202,11 @@ type EntityNewParamsCorporationLegalIdentifier struct {
 	// The category of the legal identifier.
 	//
 	// Defaults to `us_employer_identification_number`.
-	Category    param.Field[EntityNewParamsCorporationLegalIdentifierCategory] `json:"category"`
-	ExtraFields map[string]interface{}                                         `json:"-,extras"`
+	Category param.Field[EntityNewParamsCorporationLegalIdentifierCategory] `json:"category"`
+	// The date on which the legal identifier was issued. This field isn't required,
+	// but it can be useful to track cases where a US tax identifier is recently
+	// issued.
+	IssuedOn param.Field[time.Time] `json:"issued_on" format:"date"`
 }
 
 func (r EntityNewParamsCorporationLegalIdentifier) MarshalJSON() (data []byte, err error) {
@@ -3296,8 +3301,11 @@ type EntityUpdateParamsCorporationLegalIdentifier struct {
 	// The category of the legal identifier.
 	//
 	// Defaults to `us_employer_identification_number`.
-	Category    param.Field[EntityUpdateParamsCorporationLegalIdentifierCategory] `json:"category"`
-	ExtraFields map[string]interface{}                                            `json:"-,extras"`
+	Category param.Field[EntityUpdateParamsCorporationLegalIdentifierCategory] `json:"category"`
+	// The date on which the legal identifier was issued. This field isn't required,
+	// but it can be useful to track cases where a US tax identifier is recently
+	// issued.
+	IssuedOn param.Field[time.Time] `json:"issued_on" format:"date"`
 }
 
 func (r EntityUpdateParamsCorporationLegalIdentifier) MarshalJSON() (data []byte, err error) {

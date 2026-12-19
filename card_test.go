@@ -79,6 +79,25 @@ func TestCardNewWithOptionalParams(t *testing.T) {
 			State:      increase.F("x"),
 			Line2:      increase.F("x"),
 		}),
+		CardProgram: increase.F(increase.CardNewParamsCardProgram{
+			ProgramType: increase.F(increase.CardNewParamsCardProgramProgramTypeCorporateCredit),
+			CommercialChoiceOmni: increase.F(increase.CardNewParamsCardProgramCommercialChoiceOmni{
+				Rate: increase.F("-16699"),
+			}),
+			Fleet: increase.F(increase.CardNewParamsCardProgramFleet{
+				Prompts: increase.F([]increase.CardNewParamsCardProgramFleetPrompt{{
+					Category: increase.F(increase.CardNewParamsCardProgramFleetPromptsCategoryGenericIdentifier),
+				}}),
+				PurchaseRestrictions: increase.F(increase.CardNewParamsCardProgramFleetPurchaseRestrictions{
+					AllowedCategories: increase.F([]increase.CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategory{{
+						Category: increase.F(increase.CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedCategoriesCategoryGasoline),
+					}}),
+					AllowedGasolineGrades: increase.F([]increase.CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGrade{{
+						Grade: increase.F(increase.CardNewParamsCardProgramFleetPurchaseRestrictionsAllowedGasolineGradesGradeRegular),
+					}}),
+				}),
+			}),
+		}),
 		CardholderName: increase.F(increase.CardNewParamsCardholderName{
 			First:  increase.F("x"),
 			Last:   increase.F("x"),
