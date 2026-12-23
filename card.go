@@ -151,7 +151,29 @@ func (r *CardService) Renew(ctx context.Context, cardID string, opts ...option.R
 	return res, err
 }
 
-// Update a Card's PIN
+// Set a Card's PIN from a PIN that was encrypted in your end user's browser, so
+// that the plaintext PIN never passes through your systems. Use the
+// [Card PIN encryption library](/documentation/card-pin-encryption) to produce the
+// `encrypted_pin`, passing it the identifier of this Card. Each `encrypted_pin`
+// can only be submitted once, can only be used with the Card it was encrypted for,
+// and expires 15 minutes after it is created. This returns the Card rather than
+// its details, so that the PIN is not sent back to you.
+func (r *CardService) UpdateEncryptedPin(ctx context.Context, cardID string, body CardUpdateEncryptedPinParams, opts ...option.RequestOption) (res *Card, err error) {
+	opts = slices.Concat(r.Options, opts)
+	if cardID == "" {
+		err = errors.New("missing required card_id parameter")
+		return nil, err
+	}
+	path := fmt.Sprintf("cards/%s/update_encrypted_pin", cardID)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
+	return res, err
+}
+
+// This endpoint is deprecated. Use
+// [Update a Card's PIN from an encrypted PIN](/documentation/api/cards#update-a-card-s-pin-from-an-encrypted-pin)
+// instead, which accepts a PIN encrypted in your end user's browser with the
+// [Card PIN encryption library](/documentation/card-pin-encryption), so the
+// plaintext PIN never passes through your systems.
 func (r *CardService) UpdatePin(ctx context.Context, cardID string, body CardUpdatePinParams, opts ...option.RequestOption) (res *CardDetails, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if cardID == "" {
@@ -2328,6 +2350,16 @@ type CardNewDetailsIframeParams struct {
 }
 
 func (r CardNewDetailsIframeParams) MarshalJSON() (data []byte, err error) {
+	return apijson.MarshalRoot(r)
+}
+
+type CardUpdateEncryptedPinParams struct {
+	// The PIN, encrypted in your end user's browser with the Card PIN encryption
+	// library for this Card. Treat this as an opaque string.
+	EncryptedPin param.Field[string] `json:"encrypted_pin" api:"required"`
+}
+
+func (r CardUpdateEncryptedPinParams) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
