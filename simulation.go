@@ -52,6 +52,7 @@ type SimulationService struct {
 	Programs                         *SimulationProgramService
 	AccountStatements                *SimulationAccountStatementService
 	Exports                          *SimulationExportService
+	SecurityAuditLogs                *SimulationSecurityAuditLogService
 	CardTokens                       *SimulationCardTokenService
 }
 
@@ -99,6 +100,7 @@ func NewSimulationService(opts ...option.RequestOption) (r *SimulationService) {
 	r.Programs = NewSimulationProgramService(opts...)
 	r.AccountStatements = NewSimulationAccountStatementService(opts...)
 	r.Exports = NewSimulationExportService(opts...)
+	r.SecurityAuditLogs = NewSimulationSecurityAuditLogService(opts...)
 	r.CardTokens = NewSimulationCardTokenService(opts...)
 	return
 }
