@@ -4694,8 +4694,8 @@ type CardDisputeNewParams struct {
 	// provided. If provided, the amount must be less than or equal to the amount of
 	// the transaction.
 	Amount param.Field[int64] `json:"amount"`
-	// The files to be attached to the initial dispute submission. Can only be provided
-	// along with the network-specific details.
+	// The files to be attached to the initial dispute submission. Up to 10 files can
+	// be provided. Can only be provided along with the network-specific details.
 	AttachmentFiles param.Field[[]CardDisputeNewParamsAttachmentFile] `json:"attachment_files"`
 	// The free-form explanation provided to Increase to provide more context for the
 	// user submission. This field is not sent directly to the card networks. Can only
@@ -6651,7 +6651,7 @@ type CardDisputeSubmitUserSubmissionParams struct {
 	// If provided, the amount must be less than or equal to the amount of the
 	// transaction.
 	Amount param.Field[int64] `json:"amount"`
-	// The files to be attached to the user submission.
+	// The files to be attached to the user submission. Up to 10 files can be provided.
 	AttachmentFiles param.Field[[]CardDisputeSubmitUserSubmissionParamsAttachmentFile] `json:"attachment_files"`
 	// The free-form explanation provided to Increase to provide more context for the
 	// user submission. This field is not sent directly to the card networks.

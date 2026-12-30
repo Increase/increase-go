@@ -159,6 +159,8 @@ type Account struct {
 	// The identifier of the Program determining the compliance and commercial terms of
 	// this Account.
 	ProgramID string `json:"program_id" api:"required"`
+	// Restrictions on money movement for the Account.
+	Restrictions AccountRestrictions `json:"restrictions" api:"required,nullable"`
 	// The status of the Account.
 	Status AccountStatus `json:"status" api:"required"`
 	// A constant representing the object's type. For this resource it will always be
@@ -183,6 +185,7 @@ type accountJSON struct {
 	InterestRate          apijson.Field
 	Name                  apijson.Field
 	ProgramID             apijson.Field
+	Restrictions          apijson.Field
 	Status                apijson.Field
 	Type                  apijson.Field
 	raw                   string
@@ -242,6 +245,50 @@ const (
 func (r AccountFunding) IsKnown() bool {
 	switch r {
 	case AccountFundingLoan, AccountFundingDeposits:
+		return true
+	}
+	return false
+}
+
+// Restrictions on money movement for the Account.
+type AccountRestrictions struct {
+	// The kind of money movement restricted.
+	Category AccountRestrictionsCategory `json:"category" api:"required"`
+	// The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the
+	// restriction was put in place.
+	RestrictedAt time.Time               `json:"restricted_at" api:"required" format:"date-time"`
+	ExtraFields  map[string]interface{}  `json:"-" api:"extrafields"`
+	JSON         accountRestrictionsJSON `json:"-"`
+}
+
+// accountRestrictionsJSON contains the JSON metadata for the struct
+// [AccountRestrictions]
+type accountRestrictionsJSON struct {
+	Category     apijson.Field
+	RestrictedAt apijson.Field
+	raw          string
+	ExtraFields  map[string]apijson.Field
+}
+
+func (r *AccountRestrictions) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r accountRestrictionsJSON) RawJSON() string {
+	return r.raw
+}
+
+// The kind of money movement restricted.
+type AccountRestrictionsCategory string
+
+const (
+	AccountRestrictionsCategoryNoWithdrawals AccountRestrictionsCategory = "no_withdrawals"
+	AccountRestrictionsCategoryNoActivity    AccountRestrictionsCategory = "no_activity"
+)
+
+func (r AccountRestrictionsCategory) IsKnown() bool {
+	switch r {
+	case AccountRestrictionsCategoryNoWithdrawals, AccountRestrictionsCategoryNoActivity:
 		return true
 	}
 	return false
